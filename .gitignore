@@ -11,3 +11,7 @@ next-env.d.ts
 # cPanel build output
 .cpanel-work/
 cpanel-build/
+
+# cPanel build output
+/out
+/cpanel-package

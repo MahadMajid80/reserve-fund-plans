@@ -2,6 +2,9 @@ import type { MetadataRoute } from "next";
 import { paths, abs } from "@/lib/site";
 import { allTestimonials, testimonialPath } from "@/lib/testimonials";
 
+// static file (also needed for the cPanel export)
+export const dynamic = "force-static";
+
 // Every indexable page, at its exact trailing-slash URL.
 // LASTMOD: bump when content changes (one date for the launch).
 const LASTMOD = new Date("2026-10-23");

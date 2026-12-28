@@ -51,3 +51,19 @@ The WordPress site is untouched until DNS changes. To roll back, restore the pre
 - `npm test` (unit), `npm run build && npm run test:site` (end-to-end with a local mail server) before each release.
 - `npm audit` monthly. Bump `LASTMOD` in `app/sitemap.ts` when content changes.
 - Business facts live in `lib/site.ts`; service and FAQ copy in `lib/services.ts`; testimonials in `lib/testimonials.ts`.
+
+
+## cPanel version (no Node.js)
+
+The same site as plain HTML, CSS and JavaScript for cPanel / shared hosting. Apache serves it, `.htaccess` does what
+`proxy.ts` and `next.config.mjs` do on Vercel (www + https, trailing slashes, WordPress redirects, 410s, security
+headers), and PHP (`deploy/cpanel/public_html/api/_lib/quote.php`) handles the quote form with the same checks,
+sending the email over SMTP from website@reservefundplans.com.au.
+
+```bash
+bash scripts/build-cpanel.sh      # → cpanel-package/reservefundplans-cpanel.zip
+```
+
+Install steps for cPanel are in `deploy/cpanel/README.md` (also inside the zip). The mailbox password and the
+reCAPTCHA secret go in `reservefundplans-config.php` in the cPanel home folder, never in the repo or the zip.
+Local test setup: `deploy/cpanel/test/README.md`.

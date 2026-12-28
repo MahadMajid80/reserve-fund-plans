@@ -73,4 +73,8 @@ docs/                 audit, URL migration map, keywords, claims to confirm, QA 
 | `npm test` | Unit tests: validation, security helpers, content |
 | `npm run build && npm run test:site` | Every legacy URL, redirect, 410, canonical, title, H1, sitemap, robots and security header, plus the quote API end to end through a local test mail server |
 
+## cPanel version
+
+`bash scripts/build-cpanel.sh` builds `cpanel-package/reservefundplans-cpanel.zip`: the same site as static files, with a PHP quote form (SMTP) and `.htaccess` for redirects and headers. Install guide: [deploy/cpanel/README.md](deploy/cpanel/README.md).
+
 See [docs/QA-REPORT.md](docs/QA-REPORT.md), [docs/DEPLOY.md](docs/DEPLOY.md), [docs/CLAIMS-TO-CONFIRM.md](docs/CLAIMS-TO-CONFIRM.md) and [SECURITY.md](SECURITY.md).

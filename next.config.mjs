@@ -89,4 +89,15 @@ const nextConfig = {
   },
 };
 
-export default nextConfig;
+// cPanel build (scripts/build-cpanel.sh): plain HTML, CSS and JS in out/, no Node.js on the server.
+// Apache serves it; .htaccess does the redirects and headers, and PHP handles the quote form.
+const cpanelConfig = {
+  output: "export",
+  trailingSlash: true,
+  poweredByHeader: false,
+  reactStrictMode: true,
+  // building photos use their own loader (lib/photos.ts); anything else is served as-is
+  images: { unoptimized: true },
+};
+
+export default process.env.CPANEL_EXPORT === "1" ? cpanelConfig : nextConfig;
