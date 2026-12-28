@@ -16,9 +16,9 @@ export function NotFoundView() {
         <LineReveal as="h1" immediate className="h-display mt-6 text-[clamp(2.8rem,7vw,6rem)]" lines={["Page Not Found."]} />
         <p className="mt-6 max-w-md text-lg text-graphite">This page isn’t on the plan. It may have moved. Try our services, or get in touch.</p>
         <div className="mt-10 flex flex-wrap gap-3">
-          <Button href={paths.services}>Our services</Button>
+          <Button href={paths.services}>Our Services</Button>
           <Button href={paths.contact} tone="ghost">
-            Contact us
+            Contact Us
           </Button>
           <Button href={paths.home} tone="ghost">
             Home

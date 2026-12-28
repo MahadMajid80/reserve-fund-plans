@@ -349,7 +349,7 @@ export function QuoteBand({ title = "Ready When You Are.", text, no = "→" }: {
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <Button href={contact.quote} tone="brass">
-                Request a quote
+                Request a Quote
               </Button>
               <Button href={contact.phoneHref} tone="ghost-light">
                 Call {contact.phone}

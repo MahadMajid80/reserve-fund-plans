@@ -87,7 +87,7 @@ export function Hero() {
           </p>
 
           <div style={at(START + 0.45)} className="rise mt-9 flex flex-wrap gap-3">
-            <Button href={contact.quote}>Request a quote</Button>
+            <Button href={contact.quote}>Request a Quote</Button>
             <Button href={contact.phoneHref} tone="ghost">
               {contact.phone}
             </Button>
@@ -478,7 +478,7 @@ export function Calculator() {
               </p>
               <div className="mt-7">
                 <Button href={contact.quote} tone="brass">
-                  Get an accurate valuation
+                  Get an Accurate Valuation
                 </Button>
               </div>
             </div>
@@ -566,7 +566,7 @@ export function Coverage({ no = "05" }: { no?: string }) {
                 </motion.div>
               </AnimatePresence>
               <A href={paths.quote} className="group mt-6 inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-brand">
-                Request a quote in {st.name}
+                Request a Quote in {st.name}
                 <span className="transition-transform group-hover:translate-x-1">
                   <Arrow className="size-3.5" />
                 </span>
@@ -659,7 +659,7 @@ export function Article() {
               </p>
             </FadeUp>
             <FadeUp className="mt-8">
-              <LineLink href={paths.about}>More about us</LineLink>
+              <LineLink href={paths.about}>More About Us</LineLink>
             </FadeUp>
           </div>
 
@@ -714,7 +714,7 @@ export function Quotes() {
             <Chapter no="07" title="In their words" />
             <LineReveal className="h-display mt-6 text-[clamp(2.2rem,4.6vw,4rem)]" lines={["Trusted by Strata", "Managers and Agents."]} />
           </div>
-          <LineLink href={paths.testimonials}>Read all {testimonialCount} testimonials</LineLink>
+          <LineLink href={paths.testimonials}>Read All {testimonialCount} Testimonials</LineLink>
         </div>
         <div className="mt-11 grid gap-4 md:grid-cols-2">
           {homeQuotes.map((t, i) => (
@@ -777,7 +777,7 @@ export function Closing() {
           </ol>
           <div className="mt-12 flex flex-wrap items-center gap-3">
             <Button href={contact.quote} tone="brass">
-              Request a quote
+              Request a Quote
             </Button>
             <Button href={contact.phoneHref} tone="ghost-light">
               Call {contact.phone}

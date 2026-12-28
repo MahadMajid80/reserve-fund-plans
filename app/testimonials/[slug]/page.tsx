@@ -56,7 +56,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               ))}
               <li>
                 <A href={paths.testimonials} className="inline-flex min-h-11 items-center font-semibold text-ink underline-offset-4 hover:underline">
-                  All testimonials
+                  All Testimonials
                 </A>
               </li>
             </ul>

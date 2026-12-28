@@ -95,7 +95,7 @@ export function ServicePage({ service: s }: { service: Service }) {
             <FaqList faqs={s.faq.faqs} k={s.key} group={`faq-${s.slug}`} />
           </div>
           <A href={s.faqPath} className="group mt-8 inline-flex min-h-11 items-center gap-2 font-semibold text-brand">
-            All {s.faq.h1} on one page
+            All {s.faq.h1} on One Page
             <span className="transition-transform group-hover:translate-x-1">
               <Arrow className="size-4" />
             </span>

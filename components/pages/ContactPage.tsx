@@ -24,7 +24,7 @@ export function ContactPage() {
         size="md"
         crumbs={[
           ["Home", paths.home],
-          ["Contact us", paths.contact],
+          ["Contact Us", paths.contact],
         ]}
         issue={`Call ${contact.phone}`}
         lines={["Contact Us &", <span key="t" className="text-brand">Request a Quote</span>]}
@@ -62,7 +62,7 @@ export function QuotePage() {
       <PageHero
         crumbs={[
           ["Home", paths.home],
-          ["Request a quote", paths.quote],
+          ["Request a Quote", paths.quote],
         ]}
         issue="Quote request"
         lines={["Request a", <span key="q" className="text-brand">Quote</span>]}
@@ -366,7 +366,7 @@ export function QuoteForm({ source }: { source: string }) {
                     {preferences.map((p) => {
                       const on = f.pref.includes(p);
                       return (
-                        <label key={p} className={`inline-flex min-h-11 cursor-pointer items-center rounded-full px-5 text-sm font-semibold transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand ${on ? "bg-brand text-white" : "ring-1 ring-ink/40 hover:ring-ink/40"}`}>
+                        <label key={p} className={`inline-flex min-h-11 cursor-pointer items-center rounded-lg px-5 text-sm font-semibold transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand ${on ? "bg-brand text-white" : "ring-1 ring-ink/40 hover:ring-ink/40"}`}>
                           <input type="checkbox" name="pref" value={p} className="sr-only" checked={on} onChange={() => toggle("pref", p)} />
                           {p}
                         </label>
@@ -413,7 +413,7 @@ export function QuoteForm({ source }: { source: string }) {
 
       <div className="mt-10 flex items-center justify-between gap-4 border-t border-line pt-8">
         {step > 0 ? (
-          <button type="button" onClick={back} className="group inline-flex min-h-12 items-center gap-2 rounded-full px-6 text-[15px] font-semibold ring-1 ring-ink/40 transition-colors hover:bg-canvas">
+          <button type="button" onClick={back} className="group inline-flex min-h-12 items-center gap-2 rounded-lg px-6 text-[15px] font-semibold ring-1 ring-ink/40 transition-colors hover:bg-canvas">
             <Arrow className="size-4 rotate-180 transition-transform group-hover:-translate-x-0.5" />
             Back
           </button>
@@ -425,10 +425,10 @@ export function QuoteForm({ source }: { source: string }) {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="group inline-flex min-h-12 items-center gap-3.5 rounded-full bg-brand py-2 pr-2.5 pl-7 text-[16px] font-semibold text-white transition-colors hover:bg-navy disabled:opacity-60 sm:text-[17px]"
+          className="group inline-flex min-h-12 items-center gap-3.5 rounded-lg bg-brand py-2 pr-2.5 pl-7 text-[16px] font-semibold text-white transition-colors hover:bg-navy disabled:opacity-60 sm:text-[17px]"
         >
-          {step < 2 ? "Continue" : status === "sending" ? "Sending…" : "Send request"}
-          <span aria-hidden="true" className="grid size-10 place-items-center rounded-full bg-white/15 transition-colors group-hover:bg-white group-hover:text-brand sm:size-11">
+          {step < 2 ? "Continue" : status === "sending" ? "Sending…" : "Send Request"}
+          <span aria-hidden="true" className="grid size-10 place-items-center rounded-md bg-white/15 transition-colors group-hover:bg-white group-hover:text-brand sm:size-11">
             <Arrow />
           </span>
         </button>
@@ -542,7 +542,7 @@ function Sent({ name, reports, pref, reset }: { name: string; reports: string[];
         </a>
         .
       </p>
-      <button type="button" onClick={reset} className="mt-10 min-h-12 w-fit rounded-full px-7 text-[15px] font-semibold ring-1 ring-ink/40 transition-colors hover:bg-canvas">
+      <button type="button" onClick={reset} className="mt-10 min-h-12 w-fit rounded-lg px-7 text-[15px] font-semibold ring-1 ring-ink/40 transition-colors hover:bg-canvas">
         Start another request
       </button>
     </motion.div>

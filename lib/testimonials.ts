@@ -1,9 +1,9 @@
 // The four testimonials from the old reservefundplans.com.au /testimonials/ page, quoted verbatim (they name
 // BIV Reports, the sister brand). Each keeps its original detail-page URL. Tags drive the filter on /testimonials/.
 // Job-title spelling fixed ("Principle" → "Principal", "Wadonga" → "Wodonga"); the URL slugs keep the original spelling.
-export type Tag = "Reserve fund plans" | "Valuations" | "Speed" | "Regional" | "Easy to read";
+export type Tag = "Reserve Fund Plans" | "Valuations" | "Speed" | "Regional" | "Easy to Read";
 
-export const tags: Tag[] = ["Reserve fund plans", "Valuations", "Speed", "Easy to read", "Regional"];
+export const tags: Tag[] = ["Reserve Fund Plans", "Valuations", "Speed", "Easy to Read", "Regional"];
 
 export type Testimonial = { quote: string; name: string; role: string; tags: Tag[]; featured?: boolean; slug: string };
 
@@ -13,7 +13,7 @@ export const allTestimonials: Testimonial[] = [
       "At Albury Wodonga Real Estate we have found that ‘BIV Reports’ provide cost effective, well written reports that are easy to follow. They offer a good service responding quickly to any urgent requests and their extensive knowledge and advice provides us with absolute confidence in their product. BIV Reports makes our job easier.",
     name: "Christine Nesbit",
     role: "Principal and Licensee, Albury Wodonga Real Estate",
-    tags: ["Easy to read", "Speed", "Regional"],
+    tags: ["Easy to Read", "Speed", "Regional"],
     slug: "christine-nesbit-principle-and-licensee-albury-wadonga-real-estate",
   },
   {
@@ -30,7 +30,7 @@ export const allTestimonials: Testimonial[] = [
       "The BIV Reports we receive are clear, concise and of the highest quality. I use BIV Reports for all of my necessary Reports and wouldn’t go anywhere else. Their back office is a pleasure to deal with and their prices are excellent. I have no hesitation in recommending their services.",
     name: "Bryan",
     role: "Owners Corporation Manager, Tideways",
-    tags: ["Easy to read"],
+    tags: ["Easy to Read"],
     slug: "bryan-owners-corporation-manager-tideways",
   },
   {
@@ -38,7 +38,7 @@ export const allTestimonials: Testimonial[] = [
       "BIV Reports are price competitive and their Reports usually take two weeks, with urgent requests being completed in a few days. I can speak to the Directors easily and Shane Foley has attended one of my Executive Meetings to support me in explaining the purpose and utility of a Maintenance Fund Plan. In addition, queries are responded to very quickly from their office.",
     name: "Emma Fairbrother",
     role: "Strata Plan Pty Ltd",
-    tags: ["Reserve fund plans", "Speed"],
+    tags: ["Reserve Fund Plans", "Speed"],
     slug: "emma-fairbrother-strata-plan-pty-ltd",
   },
 ];

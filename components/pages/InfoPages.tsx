@@ -384,10 +384,10 @@ export function FaqHubPage() {
                   </ul>
                   <div className="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-6 text-sm font-semibold">
                     <A href={g.s.faqPath} className="inline-flex min-h-11 items-center gap-2 text-brand">
-                      Read all the answers <Arrow className="size-3.5" />
+                      Read All the Answers <Arrow className="size-3.5" />
                     </A>
                     <A href={g.s.path} className="inline-flex min-h-11 items-center gap-2 text-graphite hover:text-ink">
-                      About our {g.s.name}
+                      About Our {g.s.name}
                     </A>
                   </div>
                 </div>
@@ -438,7 +438,7 @@ export function FaqTopicPage({ service: s }: { service: Service }) {
               <p className="h-title mt-8 text-[1.4rem]">Our {s.name}</p>
               <p className="mt-2 leading-relaxed text-white/75">{s.tagline}</p>
               <A href={s.path} className="group mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-brand-soft">
-                About our {s.name}
+                About Our {s.name}
                 <span className="transition-transform group-hover:translate-x-1">
                   <Arrow className="size-3.5" />
                 </span>
@@ -733,7 +733,7 @@ export function LegalPage() {
       <PageHero
         crumbs={[
           ["Home", paths.home],
-          ["Legal & privacy", paths.legal],
+          ["Legal & Privacy", paths.legal],
         ]}
         issue={`Last updated ${LEGAL_UPDATED}`}
         lines={["Disclaimer and", <span key="p" className="text-brand">Privacy Policy</span>]}

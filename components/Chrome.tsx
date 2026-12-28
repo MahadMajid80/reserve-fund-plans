@@ -106,7 +106,7 @@ export function Navbar() {
                 href={contact.quote}
                 className={`group hidden min-h-11 items-center gap-2 rounded-lg py-2 pr-2 pl-5 text-[14px] font-semibold transition-colors sm:inline-flex ${dark ? "bg-white text-navy hover:bg-brand-soft" : "bg-brand text-white hover:bg-navy"}`}
               >
-                Request a quote
+                Request a Quote
                 <span aria-hidden="true" className={`grid size-7 place-items-center rounded-md transition-colors ${dark ? "bg-brand text-white" : "bg-white/15 group-hover:bg-white group-hover:text-brand"}`}>
                   <Arrow className="size-3.5" />
                 </span>
@@ -158,7 +158,7 @@ export function Navbar() {
                     <A href={drop === "faq" ? paths.faq : paths.services} className="grain flex h-full flex-col gap-3 rounded-card bg-navy p-5 text-white">
                       <Mark className="size-6" />
                       <span>
-                        <span className="h-title block text-[1.05rem]">{drop === "faq" ? "All FAQ's" : "All services"}</span>{" "}
+                        <span className="h-title block text-[1.05rem]">{drop === "faq" ? "All FAQ's" : "All Services"}</span>{" "}
                         <span className="mt-1.5 block text-[13px] text-white/60">{drop === "faq" ? "Search every question" : "Compare the four reports"}</span>
                       </span>
                     </A>
@@ -221,7 +221,7 @@ export function Navbar() {
             </ul>
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45, duration: 0.6, ease }} className="mt-8 grid gap-2">
               <A href={contact.quote} onClick={() => setOpen(false)} className="rounded-lg bg-brand px-6 py-4 text-center font-semibold text-white">
-                Request a quote
+                Request a Quote
               </A>
               <a href={contact.phoneHref} className="inline-flex items-center justify-center gap-2 rounded-lg px-6 py-4 text-center font-semibold ring-1 ring-white/25">
                 <Phone className="size-4" />
@@ -276,9 +276,9 @@ export function Footer() {
           {/* Version 2 (Changes by Asad): Company without Services/FAQ; a Services column and an FAQ column */}
           <FooterCol
             title="Company"
-            items={[...nav.filter((n) => n.href !== paths.services && n.href !== paths.faq).map((n) => [n.label, n.href]), ["Request a quote", contact.quote], ["Legal & privacy", paths.legal]]}
+            items={[...nav.filter((n) => n.href !== paths.services && n.href !== paths.faq).map((n) => [n.label, n.href]), ["Request a Quote", contact.quote], ["Legal & Privacy", paths.legal]]}
           />
-          <FooterCol title="Services" items={[...services.map((s) => [s.title, s.path]), ["All services", paths.services]]} />
+          <FooterCol title="Services" items={[...services.map((s) => [s.title, s.path]), ["All Services", paths.services]]} />
           <FooterCol title="Frequently Asked Questions" items={[...services.map((s) => [s.faq.h1, s.faqPath]), ["All FAQ's", paths.faq]]} />
         </div>
 
