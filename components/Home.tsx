@@ -403,7 +403,7 @@ export function Numbers() {
 }
 
 /* ════════ Calculator ════════ */
-const fmt = (n: number) => (n >= 1_000_000 ? `$${(n / 1_000_000).toFixed(n >= 10_000_000 ? 1 : 2)}M` : `$${Math.round(n / 1000).toLocaleString("en-AU")}k`);
+const fmt = (n: number) => (n === 0 ? "$0" : n >= 1_000_000 ? `$${(n / 1_000_000).toFixed(n >= 10_000_000 ? 1 : 2)}M` : `$${Math.round(n / 1000).toLocaleString("en-AU")}k`);
 
 export function Calculator() {
   const [replacement, setReplacement] = useState(8_000_000);
@@ -437,13 +437,13 @@ export function Calculator() {
           <FadeUp className="lg:order-first">
             <div className="grain rounded-card bg-navy p-6 text-white shadow-[var(--shadow-lift)] sm:p-9">
               <div className="grid gap-7">
-                <Slider id="calc-replacement" label="True replacement cost" value={fmt(replacement)} min={1_000_000} max={30_000_000} step={500_000} v={replacement} onChange={setReplacement} />
-                <Slider id="calc-insured" label="Your sum insured" value={`${fmt(insured)} · ${insuredPct}%`} min={40} max={110} step={1} v={insuredPct} onChange={setInsuredPct} marker={{ at: 100, label: "100% = fully insured" }} />
-                <Slider id="calc-claim" label="Damage claim" value={`${fmt(claim)} · ${claimPct}% of cost`} min={5} max={100} step={1} v={claimPct} onChange={setClaimPct} />
+                <Slider id="calc-replacement" label="True replacement cost" value={fmt(replacement)} min={500_000} max={30_000_000} step={500_000} v={replacement} onChange={setReplacement} />
+                <Slider id="calc-insured" label="Your sum insured" value={`${fmt(insured)} · ${insuredPct}%`} min={0} max={110} step={1} v={insuredPct} onChange={setInsuredPct} marker={{ at: 100, label: "100% = fully insured" }} />
+                <Slider id="calc-claim" label="Damage claim" value={`${fmt(claim)} · ${claimPct}% of cost`} min={0} max={100} step={1} v={claimPct} onChange={setClaimPct} />
               </div>
               <div className="mt-9 flex h-3 gap-1 overflow-hidden rounded-full">
-                <motion.div animate={{ width: `${(paid / claim) * 100}%` }} transition={{ type: "spring", stiffness: 120, damping: 22 }} className="rounded-full bg-brand-soft" />
-                <motion.div animate={{ width: `${(shortfall / claim) * 100}%` }} transition={{ type: "spring", stiffness: 120, damping: 22 }} className="rounded-full bg-oxblood-soft" />
+                <motion.div animate={{ width: `${claim ? (paid / claim) * 100 : 0}%` }} transition={{ type: "spring", stiffness: 120, damping: 22 }} className="rounded-full bg-brand-soft" />
+                <motion.div animate={{ width: `${claim ? (shortfall / claim) * 100 : 0}%` }} transition={{ type: "spring", stiffness: 120, damping: 22 }} className="rounded-full bg-oxblood-soft" />
               </div>
               <dl className="mt-7 grid grid-cols-2 gap-3">
                 <div className="rounded-2xl bg-white/[0.06] p-4 ring-1 ring-white/10">
