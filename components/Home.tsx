@@ -609,8 +609,15 @@ export function Coverage({ no = "05" }: { no?: string }) {
           </FadeUp>
 
           <FadeUp delay={0.08} className="h-full lg:order-first">
-            <div className="h-full rounded-card bg-white p-3 ring-1 ring-line sm:p-4">
-              <svg viewBox={AU_VIEWBOX} className="mx-auto h-full max-h-[34rem] w-full" role="group" aria-label="Map of Australia: choose Western Australia or South Australia">
+            <div className="flex h-full flex-col rounded-card bg-white p-3 ring-1 ring-line sm:p-4">
+              <svg viewBox={AU_VIEWBOX} className="mx-auto min-h-0 w-full max-h-[34rem] flex-1" role="group" aria-label="Map of Australia: choose Western Australia or South Australia">
+                <defs>
+                  {/* light diagonal hatching marks the states we don't prepare reports in */}
+                  <pattern id="au-off" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <rect width="4" height="4" fill="#f4f4f2" />
+                    <line x1="0" y1="0" x2="0" y2="4" stroke="#e4e4e0" strokeWidth="1.4" />
+                  </pattern>
+                </defs>
                 {/* ACT is drawn last so it sits on top of NSW */}
                 {Object.keys(AU_PATHS)
                   .sort((a, b) => Number(a === "ACT") - Number(b === "ACT"))
@@ -622,11 +629,11 @@ export function Coverage({ no = "05" }: { no?: string }) {
                     const size = act ? 7 : c === "VIC" || c === "TAS" ? 8 : 10;
                     if (!s)
                       return (
-                        <g key={c} aria-hidden="true">
+                        <g key={c} aria-hidden="true" className="pointer-events-none">
                           {AU_PATHS[c].map((d, i) => (
-                            <path key={i} d={d} strokeLinejoin="round" className="fill-canvas stroke-white" strokeWidth={0.8} />
+                            <path key={i} d={d} strokeLinejoin="round" fill="url(#au-off)" className="stroke-white" strokeWidth={0.8} />
                           ))}
-                          <text x={lx} y={ly} textAnchor="middle" dominantBaseline="middle" className="pointer-events-none select-none fill-mute/50 font-bold" fontSize={size}>
+                          <text x={lx} y={ly} textAnchor="middle" dominantBaseline="middle" className="pointer-events-none select-none fill-mute/40 font-bold" fontSize={size}>
                             {c}
                           </text>
                         </g>
@@ -645,7 +652,7 @@ export function Coverage({ no = "05" }: { no?: string }) {
                         className="cursor-pointer outline-none [&:focus-visible_path]:stroke-ink [&:focus-visible_path]:stroke-[1.5]"
                       >
                         {AU_PATHS[c].map((d, i) => (
-                          <path key={i} d={d} strokeLinejoin="round" className={`stroke-white transition-colors duration-300 ${on ? "fill-brand" : "fill-mist hover:fill-line"}`} strokeWidth={0.8} />
+                          <path key={i} d={d} strokeLinejoin="round" className={`transition-colors duration-300 ${on ? "fill-brand stroke-white" : "fill-[#f8eba0] stroke-brand-soft hover:fill-brand-soft"}`} strokeWidth={on ? 0.8 : 1.2} />
                         ))}
                         <text x={lx} y={ly} textAnchor="middle" dominantBaseline="middle" className={`pointer-events-none select-none font-bold ${on ? "fill-white" : "fill-ink"}`} fontSize={size}>
                           {c}
@@ -654,6 +661,20 @@ export function Coverage({ no = "05" }: { no?: string }) {
                     );
                   })}
               </svg>
+              <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 px-3 pt-2 pb-3 text-[13px] text-graphite" aria-hidden="true">
+                <span className="flex items-center gap-2">
+                  <span className="size-3.5 rounded-[4px] bg-[#f8eba0] ring-1 ring-brand-soft" />
+                  Choose a State
+                </span>
+                <span className="flex items-center gap-2">
+                  <span className="size-3.5 rounded-[4px] bg-brand" />
+                  Selected
+                </span>
+                <span className="flex items-center gap-2">
+                  <span className="size-3.5 rounded-[4px] bg-[repeating-linear-gradient(45deg,#f4f4f2_0_2px,#e4e4e0_2px_3px)] ring-1 ring-line" />
+                  Not Covered
+                </span>
+              </div>
             </div>
           </FadeUp>
         </div>
