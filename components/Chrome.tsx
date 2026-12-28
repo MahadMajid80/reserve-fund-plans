@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Logo, Mark } from "./Diamonds";
 import { A, Arrow, Phone, ease, easeInOut } from "./ui";
-import { useFirstLoad, useStill } from "@/lib/intro";
+import { useFirstLoad } from "@/lib/intro";
 import { contact, diamonds, nav } from "@/lib/content";
 import { services } from "@/lib/services";
 import { org, paths } from "@/lib/site";
@@ -19,7 +19,6 @@ const isActive = (path: string, href: string) => (href === "/" ? path === "/" : 
 export function Navbar() {
   const path = usePathname();
   const first = useFirstLoad();
-  const still = useStill();
   const { scrollY } = useScroll();
   const [hidden, setHidden] = useState(false);
   const [raised, setRaised] = useState(false);
@@ -42,8 +41,9 @@ export function Navbar() {
     document.documentElement.style.overflow = open ? "hidden" : "";
   }, [open]);
 
-  // homepage first load: arrive as the preloader lifts (it finishes at 1.3s); elsewhere at once
-  const delay = first && path === "/" ? 0.6 : 0;
+  // homepage first load: slide in just as the preloader clears (it lifts from 0.6s to 1.3s), so the slide is seen;
+  // elsewhere almost at once
+  const delay = first && path === "/" ? 1.1 : 0.15;
   // Version 2 (Changes by Asad): on the service pages the menu sits a little lower, so the navy hero shows above it,
   // Reserve Fund Plans: every inner page has the dark photo header, so the menu sits lower and turns light-on-dark
   // on all of them (not on the homepage, and not on a 404, which has no such header).
@@ -61,7 +61,7 @@ export function Navbar() {
         animate={{ y: hidden ? -120 : 0 }}
         transition={{ duration: 0.5, ease }}
         style={{ ["--d" as string]: `${delay}s` } as React.CSSProperties}
-        className={`${still ? "" : "nav-in"} fixed inset-x-0 top-0 z-50 px-3 sm:px-5 transition-[padding] duration-500 ${serviceDetail && !raised ? "pt-7 sm:pt-9" : "pt-3 sm:pt-4"}`}
+        className={`nav-in fixed inset-x-0 top-0 z-50 px-3 sm:px-5 transition-[padding] duration-500 ${serviceDetail && !raised ? "pt-7 sm:pt-9" : "pt-3 sm:pt-4"}`}
         onMouseLeave={() => setDrop(null)}
       >
         <div
