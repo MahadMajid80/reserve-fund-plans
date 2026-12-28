@@ -364,7 +364,7 @@ export function Feature() {
           <div className="max-w-4xl">
             <Chapter no="02" title="Why it matters" dark />
             <p className="h-display mt-6 text-[clamp(2.4rem,6vw,5.2rem)]">
-              Plan ahead, or <span className="text-brand-soft">pay later.</span>
+              Plan Ahead, or <span className="text-brand-soft">Pay Later.</span>
             </p>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">
               A 10 year reserve fund plan turns large, irregular repair bills into steady annual contributions, so the strata company can keep its common
@@ -384,7 +384,7 @@ export function Numbers() {
       {/* Reserve Fund Plans: a yellow-and-black band in the logo's colours (BIV uses white stat cards) */}
       <div className="wrap py-14 sm:py-18">
         <Chapter no="03" title="By the numbers" />
-        <p className="h-display mt-5 max-w-3xl text-[clamp(2rem,4vw,3.4rem)]">Four decades of strata expertise.</p>
+        <p className="h-display mt-5 max-w-3xl text-[clamp(2rem,4vw,3.4rem)]">Four Decades of Strata Expertise.</p>
         <div className="mt-10 grid grid-cols-2 gap-y-8 border-t-2 border-navy pt-8 lg:grid-cols-4">
           {stats.map((s, i) => (
             <FadeUp key={s.label} delay={i * 0.07}>
