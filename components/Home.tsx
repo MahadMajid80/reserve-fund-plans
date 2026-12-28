@@ -437,8 +437,8 @@ export function Calculator() {
           <FadeUp className="lg:order-first">
             <div className="grain rounded-card bg-navy p-6 text-white shadow-[var(--shadow-lift)] sm:p-9">
               <div className="grid gap-7">
-                <Slider id="calc-replacement" label="True replacement cost" value={fmt(replacement)} min={500_000} max={30_000_000} step={500_000} v={replacement} onChange={setReplacement} />
-                <Slider id="calc-insured" label="Your sum insured" value={`${fmt(insured)} · ${insuredPct}%`} min={0} max={110} step={1} v={insuredPct} onChange={setInsuredPct} marker={{ at: 100, label: "100% = fully insured" }} />
+                <Slider id="calc-replacement" label="True replacement cost" value={fmt(replacement)} min={0} max={30_000_000} step={500_000} v={replacement} onChange={(n) => setReplacement(Math.max(500_000, n))} />
+                <Slider id="calc-insured" label="Your sum insured" value={`${fmt(insured)} · ${insuredPct}%`} min={0} max={100} step={1} v={insuredPct} onChange={setInsuredPct} marker={{ at: 100, label: "100% = fully insured" }} />
                 <Slider id="calc-claim" label="Damage claim" value={`${fmt(claim)} · ${claimPct}% of cost`} min={0} max={100} step={1} v={claimPct} onChange={setClaimPct} />
               </div>
               <div className="mt-9 flex h-3 gap-1 overflow-hidden rounded-full">
@@ -527,7 +527,7 @@ function Slider({ id, label, value, min, max, step, v, onChange, marker }: { id:
       </div>
       {marker && (
         <div className="relative -mt-1 h-4 text-[11px] text-white/55" aria-hidden="true">
-          <span className="absolute whitespace-nowrap" style={{ left: `${markPct}%`, transform: markPct > 75 ? "translateX(-100%) translateX(8px)" : "translateX(-50%)" }}>
+          <span className="absolute whitespace-nowrap" style={{ left: `${markPct}%`, transform: markPct > 75 ? "translateX(-100%)" : "translateX(-50%)" }}>
             {marker.label}
           </span>
         </div>
