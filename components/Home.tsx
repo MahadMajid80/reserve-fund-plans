@@ -424,8 +424,8 @@ export function Calculator() {
             <LineReveal className="h-display mt-6 text-[clamp(2.2rem,4.6vw,4rem)]" lines={["What Under-Insurance", <span key="r" className="text-brand">Really Costs You.</span>]} />
             <FadeUp>
               <p className="mt-7 max-w-md text-lg leading-relaxed text-graphite">
-                If you’re under-insured, the insurer may apply the co-insurance or “averaging” clause and pay only a portion of the claim. Move the sliders to
-                see how quickly a gap opens up.
+                If you’re under-insured, the insurer may apply the co-insurance or “averaging” clause and pay only a portion of the claim. If the building is destroyed, it
+                never pays more than the sum insured. Move the sliders to see how quickly a gap opens up.
               </p>
               <p className="mt-5 flex max-w-md gap-3 rounded-2xl bg-white/70 p-4 text-sm leading-relaxed text-mute ring-1 ring-line">
                 <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-brand/15 text-[11px] font-bold text-brand">i</span>
@@ -438,8 +438,8 @@ export function Calculator() {
             <div className="grain rounded-card bg-navy p-6 text-white shadow-[var(--shadow-lift)] sm:p-9">
               <div className="grid gap-7">
                 <Slider id="calc-replacement" label="True replacement cost" value={fmt(replacement)} min={1_000_000} max={30_000_000} step={500_000} v={replacement} onChange={setReplacement} />
-                <Slider id="calc-insured" label="Your sum insured" value={`${fmt(insured)} · ${insuredPct}%`} min={40} max={110} step={1} v={insuredPct} onChange={setInsuredPct} />
-                <Slider id="calc-claim" label="Damage claim" value={fmt(claim)} min={5} max={100} step={1} v={claimPct} onChange={setClaimPct} />
+                <Slider id="calc-insured" label="Your sum insured" value={`${fmt(insured)} · ${insuredPct}%`} min={40} max={110} step={1} v={insuredPct} onChange={setInsuredPct} marker={{ at: 100, label: "100% = fully insured" }} />
+                <Slider id="calc-claim" label="Damage claim" value={`${fmt(claim)} · ${claimPct}% of cost`} min={5} max={100} step={1} v={claimPct} onChange={setClaimPct} />
               </div>
               <div className="mt-9 flex h-3 gap-1 overflow-hidden rounded-full">
                 <motion.div animate={{ width: `${(paid / claim) * 100}%` }} transition={{ type: "spring", stiffness: 120, damping: 22 }} className="rounded-full bg-brand-soft" />
@@ -461,8 +461,20 @@ export function Calculator() {
                   <dd className={`h-display mt-2 text-[clamp(1.8rem,3.4vw,2.6rem)] tabular-nums ${shortfall ? "text-oxblood-soft" : ""}`}>{fmt(shortfall)}</dd>
                 </div>
               </dl>
-              <p className="mt-5 text-sm text-white/75" aria-live="polite">
-                {under ? `Insured at ${insuredPct}% of the true cost, only ${insuredPct}¢ in every dollar of this claim is paid.` : "Fully insured: the claim is paid in full, up to your sum insured."}
+              <p className="mt-5 text-sm leading-relaxed text-white/75" aria-live="polite">
+                {under
+                  ? `If your policy has an averaging clause: insured at ${insuredPct}% of the true cost, only ${insuredPct}¢ in every dollar of this claim is paid.`
+                  : "Fully insured: the claim is paid in full, up to your sum insured."}
+              </p>
+              {/* total loss: whatever the policy terms, the insurer never pays more than the sum insured */}
+              <p className="mt-3 flex gap-2.5 rounded-xl bg-white/[0.06] px-4 py-3 text-sm leading-relaxed text-white/85 ring-1 ring-white/10" aria-live="polite">
+                <span className={`mt-1.5 size-2 shrink-0 rounded-full ${under ? "bg-oxblood-soft" : "bg-brand-soft"}`} aria-hidden="true" />
+                <span>
+                  <strong className="font-bold text-white">Total loss:</strong>{" "}
+                  {under
+                    ? <>the insurer pays at most your sum insured of {fmt(insured)}, leaving <strong className="font-bold text-oxblood-soft">{fmt(replacement - insured)}</strong> uncovered.</>
+                    : <>covered up to your sum insured of {fmt(insured)}.</>}
+                </span>
               </p>
               <div className="mt-7">
                 <Button href={contact.quote} tone="brass">
@@ -477,8 +489,9 @@ export function Calculator() {
   );
 }
 
-function Slider({ id, label, value, min, max, step, v, onChange }: { id: string; label: string; value: string; min: number; max: number; step: number; v: number; onChange: (n: number) => void }) {
+function Slider({ id, label, value, min, max, step, v, onChange, marker }: { id: string; label: string; value: string; min: number; max: number; step: number; v: number; onChange: (n: number) => void; marker?: { at: number; label: string } }) {
   const pct = ((v - min) / (max - min)) * 100;
+  const markPct = marker ? ((marker.at - min) / (max - min)) * 100 : 0;
   return (
     <div>
       <div className="flex items-baseline justify-between gap-4">
@@ -493,6 +506,11 @@ function Slider({ id, label, value, min, max, step, v, onChange }: { id: string;
       <div className="relative mt-1 h-11" data-lenis-prevent>
         <div className="absolute top-1/2 h-1 w-full -translate-y-1/2 rounded-full bg-white/12" />
         <div className="absolute top-1/2 h-1 -translate-y-1/2 rounded-full bg-brand-soft" style={{ width: `${pct}%` }} />
+        {marker && (
+          <div className="pointer-events-none absolute top-1/2 -translate-x-1/2" style={{ left: `${markPct}%` }} aria-hidden="true">
+            <span className="block h-3.5 w-0.5 -translate-y-1/2 rounded-full bg-white/60" />
+          </div>
+        )}
         <div className="pointer-events-none absolute top-1/2 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_2px_10px_rgb(0_0_0/0.35)] ring-4 ring-brand-soft/40" style={{ left: `${pct}%` }} />
         <input
           id={id}
@@ -507,6 +525,13 @@ function Slider({ id, label, value, min, max, step, v, onChange }: { id: string;
         />
         <div className="pointer-events-none absolute inset-0 rounded-full ring-2 ring-transparent peer-focus-visible:ring-white/70" />
       </div>
+      {marker && (
+        <div className="relative -mt-1 h-4 text-[11px] text-white/55" aria-hidden="true">
+          <span className="absolute whitespace-nowrap" style={{ left: `${markPct}%`, transform: markPct > 75 ? "translateX(-100%) translateX(8px)" : "translateX(-50%)" }}>
+            {marker.label}
+          </span>
+        </div>
+      )}
     </div>
   );
 }
