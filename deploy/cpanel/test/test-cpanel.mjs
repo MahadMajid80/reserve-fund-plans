@@ -102,7 +102,7 @@ if (mails()) {
   ok("email subject", m.subject === "Quote request: 2 reports, Sam Owner", m.subject);
   ok("email html fields", ["Quote request from Sam Owner", "10 Year Reserve Fund Plan (WA)", "1 Example St, Applecross WA 6153", "SP 1234", "Jo Manager · Strata Co", "Access via the lobby.", "Reply to Sam", "tel:0400123456"].every((s) => m.html.includes(s)) && /src="(cid:rfp-logo|data:image\/png;base64,)/.test(m.html));
   ok("email text version", /Property address: 1 Example St/.test(m.text) && /Preference: Email back/.test(m.text));
-  ok("email logo attached inline", m.attachments.some((x) => x.cid === "rfp-logo" && x.type === "image/png" && x.size > 1000), JSON.stringify(m.attachments));
+  ok("email logo attached inline", m.attachments.some((x) => x.cid === "rfp-logo" && x.type === "image/png" && x.size > 1000 && !x.filename), JSON.stringify(m.attachments));
 }
 
 const before = mails();

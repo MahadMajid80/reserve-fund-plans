@@ -34,7 +34,8 @@ PH="$OUT/public_html"
 rm -rf "$OUT" && mkdir -p "$PH"
 cp -r "$WORK/out/." "$PH/"
 cp -r "$ROOT/deploy/cpanel/public_html/." "$PH/"
-cp "$ROOT/public/rfp-logo.png" "$PH/api/_lib/rfp-logo.png"
+# the small logo used in the email (the same one the Vercel version embeds)
+node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8");require("fs").writeFileSync(process.argv[2],Buffer.from(s.match(/EMAIL_LOGO_BASE64 =\s*"([^"]+)"/)[1],"base64"))' "$ROOT/lib/emailLogo.ts" "$PH/api/_lib/rfp-logo.png"
 node "$ROOT/deploy/cpanel/make-htaccess.mjs" "$PH/.htaccess"
 cp "$ROOT/deploy/cpanel/reservefundplans-config.sample.php" "$ROOT/deploy/cpanel/README.md" "$OUT/"
 (cd "$OUT" && rm -f reservefundplans-cpanel.zip && zip -qr reservefundplans-cpanel.zip public_html reservefundplans-config.sample.php README.md)

@@ -478,8 +478,10 @@ function rfp_send(string $reference, array $to, string $replyTo, string $subject
     }
     $related = '--' . $b2 . $nl . 'Content-Type: text/html; charset=UTF-8' . $nl . 'Content-Transfer-Encoding: base64' . $nl . $nl . chunk_split(base64_encode($html));
     if ($logo !== false) {
-        $related .= '--' . $b2 . $nl . 'Content-Type: image/png; name="rfp-logo.png"' . $nl . 'Content-Transfer-Encoding: base64' . $nl
-            . 'Content-ID: <rfp-logo>' . $nl . 'Content-Disposition: inline; filename="rfp-logo.png"' . $nl . $nl . chunk_split(base64_encode($logo));
+        // The logo is part of the email body only (Content-ID, no file name, no Content-Disposition), so Gmail
+        // and other mail apps show it in the message but not as an attachment chip.
+        $related .= '--' . $b2 . $nl . 'Content-Type: image/png' . $nl . 'Content-Transfer-Encoding: base64' . $nl
+            . 'Content-ID: <rfp-logo>' . $nl . $nl . chunk_split(base64_encode($logo));
     }
     $related .= '--' . $b2 . '--' . $nl;
     $message = '--' . $b1 . $nl . 'Content-Type: text/plain; charset=UTF-8' . $nl . 'Content-Transfer-Encoding: base64' . $nl . $nl . chunk_split(base64_encode($text))
