@@ -56,6 +56,15 @@ export function PageHero({
   bgPhoto?: PhotoKey;
   children?: React.ReactNode;
 }) {
+  // Reserve Fund Plans: every inner page uses the same header as the service pages: a building photo behind a
+  // dark wash, breadcrumbs, the chip and a short title area. Pages that asked for a side photo get it as the background.
+  const lastPath0 = crumbs[crumbs.length - 1]?.[1] ?? "";
+  const autoPhoto: PhotoKey = (["perthDay", "apartmentTowers", "elizabethQuay", "coastalTower", "perthSunset", "glassTower"] as PhotoKey[])[lastPath0.length % 6];
+  const heroPhoto: PhotoKey = bgPhoto ?? (typeof photo === "string" ? photo : banner || autoPhoto);
+  dark = true;
+  compact = true;
+  photo = false;
+  aside = undefined;
   const ref = useRef<HTMLElement>(null);
   const still = useStill();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -78,8 +87,7 @@ export function PageHero({
   // Light pages without a side photo get a wide building-photo banner under the title (not on the form pages).
   const lastPath = crumbs[crumbs.length - 1]?.[1] ?? "";
   const formPage = ["/contact-us/", "/quote-request/", "/legal/"].includes(lastPath);
-  const autoBanner: PhotoKey = (["perthDay", "apartmentTowers", "elizabethQuay", "coastalTower", "perthSunset", "glassTower"] as PhotoKey[])[lastPath.length % 6];
-  const bannerKey: PhotoKey = banner || autoBanner;
+  const bannerKey: PhotoKey = heroPhoto;
   const showBanner = !dark && !photo && !compact && banner !== false && !formPage;
 
   const inner = (
@@ -180,14 +188,10 @@ export function PageHero({
     );
 
   return (
-    <section ref={ref} className="px-3 pt-3 sm:px-5 sm:pt-5">
-      <div className="grain relative overflow-hidden rounded-panel bg-navy text-white sm:rounded-panel">
-        {bgPhoto && (
-          <>
-            <Photo k={bgPhoto} decorative fill priority sizes="100vw" className="object-cover opacity-40" />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy via-navy/85 to-navy/35" />
-          </>
-        )}
+    <section ref={ref} className="px-3 pt-3 pb-8 sm:px-5 sm:pt-5 sm:pb-12">
+      <div data-hero-dark className="hero-dark grain relative overflow-hidden rounded-panel bg-navy text-white sm:rounded-panel">
+        <Photo k={heroPhoto} decorative fill priority sizes="100vw" className="object-cover opacity-40" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy via-navy/85 to-navy/35" />
         <Mark line className="pointer-events-none absolute -top-32 -left-32 w-[34rem] text-white/[0.05]" />
         {inner}
       </div>

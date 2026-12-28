@@ -31,11 +31,11 @@ export function ContactPage() {
         intro={
           <>
             Call us on{" "}
-            <a href={contact.phoneHref} className="font-semibold text-ink underline-offset-4 hover:underline">
+            <a href={contact.phoneHref} className="font-semibold text-white underline underline-offset-4 hover:text-brand-soft">
               {contact.phone}
             </a>
             , send us a message below or email{" "}
-            <Email className="font-semibold text-ink underline-offset-4 hover:underline" />
+            <Email className="font-semibold text-white underline underline-offset-4 hover:text-brand-soft" />
             . We respect your privacy, and keep all client communications strictly confidential.
           </>
         }

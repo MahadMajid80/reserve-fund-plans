@@ -11,6 +11,7 @@ import { contact, diamonds, nav } from "@/lib/content";
 import { services } from "@/lib/services";
 import { org, paths } from "@/lib/site";
 
+const innerPaths = new Set<string>(Object.values(paths));
 const norm = (p: string) => (p.endsWith("/") ? p : `${p}/`);
 const isActive = (path: string, href: string) => (href === "/" ? path === "/" : norm(path).startsWith(href));
 
@@ -43,7 +44,9 @@ export function Navbar() {
 
   const delay = first && path === "/" ? 1.9 : 0.1;
   // Version 2 (Changes by Asad): on the service pages the menu sits a little lower, so the navy hero shows above it,
-  const serviceDetail = /^\/services\/[^/]+\/?$/.test(path);
+  // Reserve Fund Plans: every inner page has the dark photo header, so the menu sits lower and turns light-on-dark
+  // on all of them (not on the homepage, and not on a 404, which has no such header).
+  const serviceDetail = path !== "/" && (innerPaths.has(norm(path)) || norm(path).startsWith("/testimonials/"));
   // Version 2 round 4: over the navy service-page hero (before scrolling) the menu turns light-on-dark,
   // with the white logo from the footer, instead of a white bar.
   const dark = serviceDetail && !raised && !drop && !open;

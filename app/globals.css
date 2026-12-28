@@ -159,3 +159,6 @@ body {
 html:not(.js-ready) [data-reveal] {
   animation: reveal-failsafe 0.5s ease 3.5s forwards;
 }
+
+/* Red accent words in page titles read poorly on the dark photo header: use the logo yellow there. */
+.hero-dark h1 .text-brand { color: var(--color-brand-soft); }

@@ -46,7 +46,7 @@ The logo in `public/rfp-logo.svg` is a vector redraw of the live site's logo (`R
 | Calculator, coverage map | Text left, panel right | Flipped: panel/map left |
 | About section | Staggered value cards | Building photo + numbered values list; dark timeline strip |
 | Testimonials | Draggable carousel | Grid of quote cards |
-| Inner pages | Plain title area | Building-photo banner under the title; photos behind service-page headers |
+| Inner pages | Plain title area | The same dark header on every inner page: building photo behind a dark wash, breadcrumbs, chip and title |
 
 ## Photos
 
