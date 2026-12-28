@@ -150,23 +150,47 @@ export function Hero() {
                 <span className="rounded-md bg-[#fbe9e5] px-2.5 py-1 text-[11px] font-bold text-brand">Example</span>
               </div>
 
-              <p className="eyebrow mt-6 !text-[0.65rem] text-mute">Annual reserve contribution</p>
-              <p className="h-display mt-1 text-[2.4rem] tabular-nums">
-                <Counter to={48500} prefix="$" group duration={2.4} />
+              <p className="eyebrow mt-6 !text-[0.65rem] text-mute">What the plan does</p>
+              <p className="h-display mt-1.5 text-[clamp(1.6rem,2.6vw,2.1rem)] leading-tight">
+                Lumpy repair bills, <span className="text-brand">one steady levy.</span>
               </p>
 
-              {/* ten yearly bars: steady contributions, the plan's signature */}
-              <div className="mt-5 flex h-28 items-end gap-2">
-                {[34, 40, 46, 52, 58, 64, 70, 76, 84, 92].map((h, i) => (
-                  <motion.span
-                    key={i}
-                    initial={{ scaleY: 0 }}
-                    animate={{ scaleY: 1 }}
-                    transition={{ delay: START + 1.1 + i * 0.06, duration: 0.6, ease }}
-                    className="flex-1 origin-bottom rounded-[4px]"
-                    style={{ height: `${h}%`, background: i === 9 ? "var(--color-brand)" : diamonds.brass }}
-                  />
-                ))}
+              {/* illustrative: planned works by year (spikes for the big items) against the steady annual contribution */}
+              <div className="relative mt-6 h-32">
+                <div className="absolute inset-0 flex items-end gap-2">
+                  {([
+                    [16, ""], [20, ""], [74, "Roof"], [18, ""], [24, ""], [84, "Repaint"], [20, ""], [26, ""], [94, "Lifts"], [22, ""],
+                  ] as [number, string][]).map(([h, label], i) => (
+                    <span key={i} className="relative flex h-full flex-1 items-end">
+                      {label && (
+                        <motion.span
+                          initial={{ opacity: 0, y: 4 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: START + 1.7 + i * 0.04, duration: 0.5, ease }}
+                          className="absolute inset-x-[-10px] text-center text-[10px] font-bold whitespace-nowrap text-ink"
+                          style={{ bottom: `calc(${h}% + 4px)` }}
+                        >
+                          {label}
+                        </motion.span>
+                      )}
+                      <motion.span
+                        initial={{ scaleY: 0 }}
+                        animate={{ scaleY: 1 }}
+                        transition={{ delay: START + 1.1 + i * 0.06, duration: 0.6, ease }}
+                        className="block w-full origin-bottom rounded-[4px]"
+                        style={{ height: `${h}%`, background: label ? diamonds.brass : tones.brass.tint, boxShadow: label ? undefined : "inset 0 0 0 1px rgb(231 199 51 / 0.45)" }}
+                      />
+                    </span>
+                  ))}
+                </div>
+                {/* the steady annual contribution */}
+                <motion.div
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ delay: START + 1.9, duration: 0.9, ease: easeInOut }}
+                  className="absolute inset-x-0 origin-left border-t-2 border-dashed border-brand"
+                  style={{ bottom: "40%" }}
+                />
               </div>
               <div className="mt-2 flex gap-2 text-center text-[10px] font-semibold text-mute tabular-nums">
                 {Array.from({ length: 10 }, (_, i) => (
@@ -175,10 +199,16 @@ export function Hero() {
                   </span>
                 ))}
               </div>
-              <p className="mt-4 flex justify-between border-t border-line pt-4 text-[12px] text-mute">
-                <span>Years 1–10 funded, no special levy</span>
-                <span className="font-bold text-brand">10 yrs</span>
-              </p>
+              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-line pt-4 text-[12px] text-mute">
+                <span className="flex items-center gap-1.5">
+                  <span className="size-2.5 rounded-[3px]" style={{ background: diamonds.brass }} />
+                  Planned works
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="w-4 border-t-2 border-dashed border-brand" />
+                  Annual contribution
+                </span>
+              </div>
             </motion.div>
 
             {/* floating badge */}

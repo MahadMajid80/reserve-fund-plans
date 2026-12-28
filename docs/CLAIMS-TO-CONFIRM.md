@@ -17,7 +17,7 @@ Each item is marked in the code with `TODO [ASK]` (mostly in `lib/site.ts`). Not
 10. **"Our chief valuer has over 30 years' experience"** (BIV page): historical wording kept. Confirm or update.
 11. **"We assess over $10 billion of property per year"**: removed from the copy pending confirmation (stale annual figure).
 11a. **"40+ years of experience"** (homepage hero, BIV-style stat) is derived from "since 1984". Confirm you're happy with it.
-11b. **Homepage example card** shows an illustrative "$48,500 annual reserve contribution", labelled Example. Replace or remove if you prefer.
+11b. **Homepage example card** (labelled Example) is illustrative: planned works by year with spikes for the roof, repaint and lifts, against a steady annual contribution. No dollar figures. Change the items if you prefer others.
 12. **2004 concrete and steel cost rise (25%)**: kept as a dated historical example.
 13. **Deliverables for valuations** (bound copy, unbound copy, PDF): confirm still provided.
 14. **"Australian designed and owned software"** for plans: confirm.
