@@ -1,6 +1,6 @@
 # Reserve Fund Plans website (Next.js)
 
-The rebuild of [reservefundplans.com.au](https://www.reservefundplans.com.au). It is built on the **BIV Reports site's components and code**, with its own look: the Reserve Fund Plans colours, different fonts, squarer shapes, a full-width photo hero and photos of Australian high-rises. Every page URL from the old WordPress site is kept.
+The rebuild of [reservefundplans.com.au](https://www.reservefundplans.com.au). It is built on the **BIV Reports site's components and code**, with its own look: the Reserve Fund Plans colours, different fonts, squarer shapes, a light hero with a layered report card, and photos of Australian high-rises further down. Every page URL from the old WordPress site is kept.
 
 **Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Framer Motion · Lenis · nodemailer
 
@@ -37,8 +37,8 @@ The logo in `public/rfp-logo.svg` is a vector redraw of the live site's logo (`R
 |---|---|---|
 | Fonts | Plus Jakarta Sans | Sora (headings) + Manrope (text), self-hosted |
 | Shapes | Very rounded panels (1.5–2.5rem), pill buttons | Squarer: 0.75–1rem panels, square-cornered buttons and menu |
-| Homepage hero | Split: text left, rounded photo right | Full-width photo of Sydney CBD high-rises with text over a dark wash, plus a figures strip |
-| Photos | One building photo, Sydney skyline | Australian high-rises: Sydney CBD (hero), Elizabeth Quay and Kings Park (Perth), residential and glass towers |
+| Homepage hero | Split: text left, rounded photo right | Light split layout with no photo: text and report links left, layered 10-year plan card right, figures card below |
+| Photos | One building photo, Sydney skyline | Australian high-rises: Sydney CBD, Elizabeth Quay and Kings Park (Perth), residential and glass towers |
 | Closing panels | Plain dark panel | Perth skyline photo behind the call to action, steps on a numbered timeline |
 | Section labels | "01 —— TITLE" | Red bar, title, then "/ 01" |
 | Report cards | 2×2 white spotlight cards | One row of cards with the old site’s diamond service icons and a report-colour bar |

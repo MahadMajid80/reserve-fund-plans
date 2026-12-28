@@ -28,141 +28,195 @@ export function Preloader() {
   );
 }
 
-/* ════════ Hero: full-bleed Perth photo, text on a dark wash, glass plan card ════════
-   (Reserve Fund Plans' own layout: BIV uses a split hero with a rounded photo frame.) */
+/* ════════ Hero: light split layout, no background photo ════════
+   Text on the left; on the right a layered "report" panel (the 10-year plan card over a certificate card),
+   with the four diamond service icons and a figures card below. (BIV uses a split hero with a rounded photo frame.) */
 export function Hero() {
   const START = useFirstLoad() ? 0.7 : 0.15;
   const at = (n: number) => ({ ["--d" as string]: `${n}s` }) as React.CSSProperties;
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const imgY = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
-  const cardY = useTransform(scrollYProgress, [0, 1], [0, -60]);
+  const cardY = useTransform(scrollYProgress, [0, 1], [0, -50]);
+  const backY = useTransform(scrollYProgress, [0, 1], [0, -20]);
 
   return (
-    <section ref={ref} id="top" className="relative">
-      <div className="relative isolate overflow-hidden bg-navy text-white">
-        <motion.div style={{ y: imgY, scale: 1.08 }} className="absolute inset-0 -z-10">
-          <Photo k="sydneyHighRise" fill priority fetchPriority="high" sizes="100vw" className="object-cover" />
-        </motion.div>
-        {/* dark wash, strongest behind the text, so it reads on any part of the photo */}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/95 via-navy/75 to-navy/25" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/80 via-transparent to-navy/40" />
+    <section ref={ref} id="top" className="relative isolate overflow-hidden">
+      {/* background: fine grid fading out from the top right, a soft yellow glow and a large faint diamond mark */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgb(23_23_23/0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgb(23_23_23/0.05)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_70%_60%_at_75%_30%,black,transparent_75%)]" />
+      <div aria-hidden="true" className="absolute -top-40 right-[-10%] -z-10 size-[42rem] rounded-full bg-brand-soft/30 blur-3xl" />
 
-        <div className="wrap relative grid items-end gap-12 pt-32 pb-14 sm:pt-40 sm:pb-20 lg:min-h-[44rem] lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:pb-24">
-          <div>
-            <div className="rise" style={at(START)}>
-              <Chip dark>
-                <span className="size-1.5 bg-brand-soft" />
-                Registered Valuers since 1984 · Perth, WA
-              </Chip>
-            </div>
-
-            <h1 className="h-display mt-7 text-[clamp(2.2rem,4.3vw,3.75rem)] [text-wrap:balance]">
-              <HeroLine delay={START + 0.08}>10 Year Reserve Fund Plans</HeroLine>{" "}
-              <HeroLine delay={START + 0.16}>
-                <span className="text-brand-soft">&amp; Strata Reports</span>
-              </HeroLine>{" "}
-              <HeroLine delay={START + 0.24}>in Western Australia</HeroLine>
-            </h1>
-
-            <p className="h-title mt-6 text-[clamp(1.25rem,2.1vw,1.65rem)] text-white">
-              Accurate. Practical.{" "}
-              <span className="relative inline-block text-brand-soft">
-                Easy to read.
-                <svg viewBox="0 0 300 14" className="absolute -bottom-[0.18em] left-0 w-full" preserveAspectRatio="none" aria-hidden="true">
-                  <motion.path
-                    d="M2 9 C 70 3, 150 3, 298 8"
-                    fill="none"
-                    stroke="var(--color-brand)"
-                    strokeWidth="4"
-                    strokeLinecap="round"
-                    initial={{ pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ delay: START + 0.9, duration: 1.1, ease: easeInOut }}
-                  />
-                </svg>
-              </span>
-            </p>
-
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">
-              Reserve fund plans, building insurance valuations, WHS reports and asbestos reports for strata and community schemes. Researched in detail,
-              and written so your council of owners can act on them.
-            </p>
-
-            <div style={at(START + 0.45)} className="rise mt-9 flex flex-wrap gap-3">
-              <Button href={contact.quote}>Request a quote</Button>
-              <Button href={contact.phoneHref} tone="ghost-light">
-                {contact.phone}
-              </Button>
-            </div>
+      <div className="wrap grid items-center gap-14 pt-32 pb-14 sm:pt-40 lg:min-h-[44rem] lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:pb-16">
+        <div>
+          <div className="rise" style={at(START)}>
+            <Chip>
+              <span className="size-1.5 bg-brand" />
+              Registered Valuers since 1984 · Perth, WA
+            </Chip>
           </div>
 
-          {/* glass plan card */}
-          <motion.div style={{ y: cardY }} className="w-full max-w-[24rem] lg:ml-auto">
+          <h1 className="h-display mt-7 text-[clamp(2.2rem,3.7vw,3.4rem)] text-ink [text-wrap:balance]">
+            <HeroLine delay={START + 0.08}>10 Year Reserve Fund Plans</HeroLine>{" "}
+            <HeroLine delay={START + 0.16}>
+              <span className="bg-[linear-gradient(transparent_62%,var(--color-brand-soft)_62%,var(--color-brand-soft)_90%,transparent_90%)] px-1 [box-decoration-break:clone]">&amp; Strata Reports</span>
+            </HeroLine>{" "}
+            <HeroLine delay={START + 0.24}>in Western Australia</HeroLine>
+          </h1>
+
+          <p className="h-title mt-6 text-[clamp(1.2rem,2vw,1.55rem)] text-ink">
+            Accurate. Practical.{" "}
+            <span className="relative inline-block text-brand">
+              Easy to read.
+              <svg viewBox="0 0 300 14" className="absolute -bottom-[0.2em] left-0 w-full" preserveAspectRatio="none" aria-hidden="true">
+                <motion.path
+                  d="M2 9 C 70 3, 150 3, 298 8"
+                  fill="none"
+                  stroke="var(--color-brand-soft)"
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                  initial={{ pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{ delay: START + 0.9, duration: 1.1, ease: easeInOut }}
+                />
+              </svg>
+            </span>
+          </p>
+
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-graphite">
+            Reserve fund plans, building insurance valuations, WHS reports and asbestos reports for strata and community schemes. Researched in detail, and
+            written so your council of owners can act on them.
+          </p>
+
+          <div style={at(START + 0.45)} className="rise mt-9 flex flex-wrap gap-3">
+            <Button href={contact.quote}>Request a quote</Button>
+            <Button href={contact.phoneHref} tone="ghost">
+              {contact.phone}
+            </Button>
+          </div>
+
+          {/* the four reports, with the old site's diamond icons */}
+          <ul style={at(START + 0.6)} className="rise mt-10 grid max-w-lg grid-cols-2 gap-2" aria-label="Our reports">
+            {services.map((s) => (
+              <li key={s.code}>
+                <A href={s.href} className="group flex min-h-11 items-center gap-2.5 rounded-lg bg-white py-1.5 pr-3.5 pl-2 text-[13px] font-semibold text-ink ring-1 ring-line transition-colors hover:ring-ink/30">
+                  <span className="grid size-8 place-items-center rounded-md" style={{ background: tones[s.key].tint }} aria-hidden="true">
+                    <ServiceIcon k={s.key} className="h-6 w-auto" />
+                  </span>
+                  {s.short}
+                </A>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* layered report panel */}
+        <div className="relative mx-auto w-full max-w-[30rem] pb-6 lg:mr-0" aria-hidden="true">
+          {/* back card: a certificate of value */}
+          <motion.div style={{ y: backY }} className="absolute top-6 -right-2 left-10 sm:-right-6">
+            <motion.div
+              initial={{ opacity: 0, rotate: 0, y: 20 }}
+              animate={{ opacity: 1, rotate: 4, y: 0 }}
+              transition={{ delay: START + 0.55, duration: 1, ease }}
+              className="rounded-card bg-navy p-6 pb-28 text-white shadow-[var(--shadow-lift)]"
+            >
+              <span className="flex items-center justify-between">
+                <span className="text-[13px] font-bold">
+                  Certificate of Value
+                  <span className="block font-medium text-white/60">Building Insurance Valuation</span>
+                </span>
+                <ServiceIcon k="blue" className="h-9 w-auto" />
+              </span>
+            </motion.div>
+          </motion.div>
+
+          {/* front card: the 10 year plan */}
+          <motion.div style={{ y: cardY }} className="relative pt-24">
             <motion.div
               data-reveal
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: START + 0.7, duration: 1, ease }}
-              className="glass rounded-card p-5 text-ink shadow-[var(--shadow-lift)] ring-1 ring-white/70"
+              className="rounded-card bg-white p-6 pb-12 text-ink shadow-[var(--shadow-lift)] ring-1 ring-line sm:p-7 sm:pb-12"
             >
               <div className="flex items-center justify-between">
-                <span className="flex items-center gap-2.5">
-                  <span className="grid size-8 place-items-center rounded-md bg-navy text-white">
-                    <Mark className="size-4" />
+                <span className="flex items-center gap-3">
+                  <span className="grid size-11 place-items-center rounded-md" style={{ background: tones.brass.tint }}>
+                    <ServiceIcon k="brass" className="h-8 w-auto" />
                   </span>
-                  <span className="text-[13px] leading-tight font-bold">
+                  <span className="text-[14px] leading-tight font-bold">
                     10 Year Reserve Fund Plan
                     <span className="block font-medium text-mute">Strata Plan · WA</span>
                   </span>
                 </span>
                 <span className="rounded-md bg-[#fbe9e5] px-2.5 py-1 text-[11px] font-bold text-brand">Example</span>
               </div>
-              <p className="eyebrow mt-5 !text-[0.65rem] text-mute">Annual reserve contribution</p>
-              <p className="h-display mt-1 text-[2.1rem] tabular-nums" aria-label="Example annual reserve contribution: $48,500">
+
+              <p className="eyebrow mt-6 !text-[0.65rem] text-mute">Annual reserve contribution</p>
+              <p className="h-display mt-1 text-[2.4rem] tabular-nums">
                 <Counter to={48500} prefix="$" group duration={2.4} />
               </p>
+
               {/* ten yearly bars: steady contributions, the plan's signature */}
-              <div className="mt-4 flex h-12 items-end gap-1.5" aria-hidden="true">
+              <div className="mt-5 flex h-28 items-end gap-2">
                 {[34, 40, 46, 52, 58, 64, 70, 76, 84, 92].map((h, i) => (
                   <motion.span
                     key={i}
                     initial={{ scaleY: 0 }}
                     animate={{ scaleY: 1 }}
                     transition={{ delay: START + 1.1 + i * 0.06, duration: 0.6, ease }}
-                    className={`flex-1 origin-bottom rounded-[3px] ${i === 9 ? "bg-brand" : "bg-brand-soft"}`}
-                    style={{ height: `${h}%` }}
+                    className="flex-1 origin-bottom rounded-[4px]"
+                    style={{ height: `${h}%`, background: i === 9 ? "var(--color-brand)" : diamonds.brass }}
                   />
                 ))}
               </div>
-              <p className="mt-2.5 flex justify-between text-[12px] text-mute">
+              <div className="mt-2 flex gap-2 text-center text-[10px] font-semibold text-mute tabular-nums">
+                {Array.from({ length: 10 }, (_, i) => (
+                  <span key={i} className="flex-1">
+                    Y{i + 1}
+                  </span>
+                ))}
+              </div>
+              <p className="mt-4 flex justify-between border-t border-line pt-4 text-[12px] text-mute">
                 <span>Years 1–10 funded, no special levy</span>
                 <span className="font-bold text-brand">10 yrs</span>
               </p>
             </motion.div>
+
+            {/* floating badge */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: START + 1.3, duration: 0.8, ease }}
+              className="absolute -bottom-6 right-4 flex items-center gap-3 rounded-card bg-brand-soft px-4 py-3 text-ink shadow-[var(--shadow-lift)]"
+            >
+              <Mark className="size-5" />
+              <span className="text-[13px] leading-tight font-bold">
+                Strata Titles Act 1985 (WA)
+                <span className="block font-semibold text-ink/70">compliant plans</span>
+              </span>
+            </motion.div>
           </motion.div>
         </div>
+      </div>
 
-        {/* figures strip along the bottom of the photo */}
-        <div className="relative border-t border-white/15 bg-navy/40 backdrop-blur-sm">
-          <div className="wrap grid grid-cols-2 divide-white/15 py-5 sm:grid-cols-4 sm:divide-x">
-            {[
-              ["40+", "Years of experience", "Over 40 years of experience"],
-              ["30,000+", "Strata schemes inspected", `Inspected ${facts.schemesInspected} strata schemes in Australia`],
-              [facts.indemnityShort, "Indemnity cover", `${facts.indemnity} professional indemnity cover`],
-              ["3–7", "Business days turnaround", `Normal turnaround ${facts.turnaround}`],
-            ].map(([v, l, phrase], i) => (
-              <div key={l} role="group" aria-label={phrase} className={`py-2 ${i ? "sm:pl-6" : ""}`}>
-                <p className="h-title text-2xl text-white sm:text-[1.7rem]">{v}</p>{" "}
-                <p className="mt-1 text-[13px] leading-snug text-white/70">{l}</p>
-              </div>
-            ))}
-          </div>
+      {/* figures */}
+      <div className="wrap pb-12 sm:pb-16">
+        <div style={at(START + 0.9)} className="rise grid grid-cols-2 gap-y-2 rounded-card bg-white px-2 py-4 ring-1 ring-line sm:grid-cols-4 sm:divide-x sm:divide-line">
+          {[
+            ["40+", "Years of experience", "Over 40 years of experience"],
+            ["30,000+", "Strata schemes inspected", `Inspected ${facts.schemesInspected} strata schemes in Australia`],
+            [facts.indemnityShort, "Indemnity cover", `${facts.indemnity} professional indemnity cover`],
+            ["3–7", "Business days turnaround", `Normal turnaround ${facts.turnaround}`],
+          ].map(([v, l, phrase]) => (
+            <div key={l} role="group" aria-label={phrase} className="px-5 py-2">
+              <p className="h-title text-2xl text-ink sm:text-[1.7rem]">{v}</p>{" "}
+              <p className="mt-1 text-[13px] leading-snug text-graphite">{l}</p>
+            </div>
+          ))}
         </div>
       </div>
 
       {/* service ticker */}
-      <div style={at(START + 0.8)} className="rise border-b border-line bg-white py-5">
+      <div style={at(START + 0.8)} className="rise border-y border-line bg-white py-5">
         <Marquee>
           {[...services, ...services].map((s, i) => (
             <span key={i} aria-hidden={i >= services.length ? "true" : undefined} className="flex items-center gap-10 pr-10 text-[15px] font-semibold whitespace-nowrap text-graphite">

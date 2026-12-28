@@ -46,8 +46,7 @@ export function Navbar() {
   const serviceDetail = /^\/services\/[^/]+\/?$/.test(path);
   // Version 2 round 4: over the navy service-page hero (before scrolling) the menu turns light-on-dark,
   // with the white logo from the footer, instead of a white bar.
-  // Reserve Fund Plans: the homepage hero is a full-bleed photo too, so the menu is light-on-dark there as well.
-  const dark = (serviceDetail || path === "/") && !raised && !drop && !open;
+  const dark = serviceDetail && !raised && !drop && !open;
 
   return (
     <>
