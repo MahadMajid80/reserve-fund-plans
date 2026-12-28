@@ -42,7 +42,8 @@ export function Navbar() {
     document.documentElement.style.overflow = open ? "hidden" : "";
   }, [open]);
 
-  const delay = first && path === "/" ? 1.9 : 0.1;
+  // homepage first load: arrive as the preloader lifts (it finishes at 1.3s); elsewhere at once
+  const delay = first && path === "/" ? 0.6 : 0;
   // Version 2 (Changes by Asad): on the service pages the menu sits a little lower, so the navy hero shows above it,
   // Reserve Fund Plans: every inner page has the dark photo header, so the menu sits lower and turns light-on-dark
   // on all of them (not on the homepage, and not on a 404, which has no such header).
@@ -54,11 +55,13 @@ export function Navbar() {
   return (
     <>
       <motion.header
-        data-reveal
-        initial={still ? false : { y: -120, opacity: 0 }}
-        animate={{ y: hidden ? -120 : 0, opacity: 1 }}
-        transition={{ duration: 0.7, ease, delay: hidden ? 0 : delay }}
-        className={`fixed inset-x-0 top-0 z-50 px-3 sm:px-5 transition-[padding] duration-500 ${serviceDetail && !raised ? "pt-7 sm:pt-9" : "pt-3 sm:pt-4"}`}
+        // The entry slide is CSS (.nav-in), so the menu shows from the server HTML without waiting for JavaScript;
+        // framer only handles hiding it on scroll.
+        initial={false}
+        animate={{ y: hidden ? -120 : 0 }}
+        transition={{ duration: 0.5, ease }}
+        style={{ ["--d" as string]: `${delay}s` } as React.CSSProperties}
+        className={`${still ? "" : "nav-in"} fixed inset-x-0 top-0 z-50 px-3 sm:px-5 transition-[padding] duration-500 ${serviceDetail && !raised ? "pt-7 sm:pt-9" : "pt-3 sm:pt-4"}`}
         onMouseLeave={() => setDrop(null)}
       >
         <div

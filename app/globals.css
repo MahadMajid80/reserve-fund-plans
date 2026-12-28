@@ -129,11 +129,14 @@ body {
 .rise { animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) both; }
 .line-up { display: block; animation: line-up 1.1s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) both; }
 .clip-in { animation: clip-in 1.2s cubic-bezier(0.76, 0, 0.24, 1) var(--d, 0s) both; }
+@keyframes nav-in { from { transform: translateY(-110%); opacity: 0; } }
+/* "backwards" only: once it has played, framer's inline transform (hide on scroll) takes over */
+.nav-in { animation: nav-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) backwards; }
 .preloader { animation: preloader-out 0.7s cubic-bezier(0.76, 0, 0.24, 1) 0.6s forwards; }
 .preloader > div { animation: fade-out 0.35s ease-in 0.6s forwards; }
 
 @media (prefers-reduced-motion: reduce) {
-  .rise, .line-up, .clip-in { animation: none; }
+  .rise, .line-up, .clip-in, .nav-in { animation: none; }
   .preloader { display: none; }
   .faq::details-content { transition: none; }
   *, *::before, *::after {
