@@ -107,7 +107,7 @@ function ContactPanel() {
             )}
             {org.hours && (
               <div>
-                <dt className="text-[14px] text-white/60">Business hours</dt>
+                <dt className="text-[14px] text-white/60">Business Hours</dt>
                 <dd>{org.hours}</dd>
               </div>
             )}
@@ -333,14 +333,14 @@ export function QuoteForm({ source }: { source: string }) {
                 </legend>
                 <p className="mt-3 text-lg text-graphite">Only the address is required. Anything else helps us quote accurately.</p>
                 <div className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2">
-                  <Field id="q-address" label="Job property address" required value={f.address} onChange={(v) => set("address", v)} error={errors.address} className="sm:col-span-2" autoComplete="street-address" />
-                  <Field id="q-lots" label="Number of lots" value={f.lots} onChange={(v) => set("lots", v)} error={errors.lots} inputMode="numeric" autoComplete="off" />
-                  <Field id="q-planNo" label="Strata plan number" value={f.planNo} onChange={(v) => set("planNo", v)} autoComplete="off" />
-                  <Field id="q-managerName" label="Strata manager name (if any)" value={f.managerName} onChange={(v) => set("managerName", v)} autoComplete="off" />
-                  <Field id="q-managerCompany" label="Strata manager company" value={f.managerCompany} onChange={(v) => set("managerCompany", v)} autoComplete="off" />
+                  <Field id="q-address" label="Job Property Address" required value={f.address} onChange={(v) => set("address", v)} error={errors.address} className="sm:col-span-2" autoComplete="street-address" />
+                  <Field id="q-lots" label="Number of Lots" value={f.lots} onChange={(v) => set("lots", v)} error={errors.lots} inputMode="numeric" autoComplete="off" />
+                  <Field id="q-planNo" label="Strata Plan Number" value={f.planNo} onChange={(v) => set("planNo", v)} autoComplete="off" />
+                  <Field id="q-managerName" label="Strata Manager Name (If Any)" value={f.managerName} onChange={(v) => set("managerName", v)} autoComplete="off" />
+                  <Field id="q-managerCompany" label="Strata Manager Company" value={f.managerCompany} onChange={(v) => set("managerCompany", v)} autoComplete="off" />
                   <div className="sm:col-span-2">
                     <label htmlFor="q-instructions" className="text-[14px] font-medium text-graphite">
-                      Special instructions (optional)
+                      Special Instructions (Optional)
                     </label>
                     <textarea id="q-instructions" rows={3} value={f.instructions} onChange={(e) => set("instructions", e.target.value)} className="mt-2 w-full resize-none rounded-2xl bg-canvas px-4 py-3.5 text-[1.05rem] ring-1 ring-ink/40 outline-none transition-shadow focus:bg-white focus:ring-2 focus:ring-brand" />
                   </div>
@@ -356,26 +356,26 @@ export function QuoteForm({ source }: { source: string }) {
                   </h3>
                 </legend>
                 <div className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2">
-                  <Field id="q-name" label="Your name" required value={f.name} onChange={(v) => set("name", v)} error={errors.name} autoComplete="name" />
-                  <Field id="q-phone" label="Phone number" required value={f.phone} onChange={(v) => set("phone", v)} error={errors.phone} type="tel" inputMode="tel" autoComplete="tel" />
+                  <Field id="q-name" label="Your Name" required value={f.name} onChange={(v) => set("name", v)} error={errors.name} autoComplete="name" />
+                  <Field id="q-phone" label="Phone Number" required value={f.phone} onChange={(v) => set("phone", v)} error={errors.phone} type="tel" inputMode="tel" autoComplete="tel" />
                   <Field id="q-email" label="Email" value={f.email} onChange={(v) => set("email", v)} error={errors.email} type="email" inputMode="email" autoComplete="email" className="sm:col-span-2" />
                 </div>
                 <fieldset className="mt-10">
-                  <legend className="text-[14px] font-medium text-graphite">Preference (optional)</legend>
+                  <legend className="text-[14px] font-medium text-graphite">Preference (Optional)</legend>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {preferences.map((p) => {
                       const on = f.pref.includes(p);
                       return (
                         <label key={p} className={`inline-flex min-h-11 cursor-pointer items-center rounded-lg px-5 text-sm font-semibold transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand ${on ? "bg-brand text-white" : "ring-1 ring-ink/40 hover:ring-ink/40"}`}>
                           <input type="checkbox" name="pref" value={p} className="sr-only" checked={on} onChange={() => toggle("pref", p)} />
-                          {p}
+                          {p.replace(" back", " Back")}
                         </label>
                       );
                     })}
                   </div>
                 </fieldset>
                 <div className="mt-10 rounded-2xl bg-canvas p-5">
-                  <p className="text-[13px] text-mute">Your request</p>
+                  <p className="text-[13px] text-mute">Your Request</p>
                   <ul className="mt-3 flex flex-wrap gap-2">
                     {f.reports.map((r) => (
                       <li key={r} className="flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[13px] font-semibold ring-1 ring-line">

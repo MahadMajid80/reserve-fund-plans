@@ -437,9 +437,9 @@ export function Calculator() {
           <FadeUp className="lg:order-first">
             <div className="grain rounded-card bg-navy p-6 text-white shadow-[var(--shadow-lift)] sm:p-9">
               <div className="grid gap-7">
-                <Slider id="calc-replacement" label="True replacement cost" value={fmt(replacement)} min={0} max={30_000_000} step={500_000} v={replacement} onChange={(n) => setReplacement(Math.max(500_000, n))} />
-                <Slider id="calc-insured" label="Your sum insured" value={`${fmt(insured)} · ${insuredPct}%`} min={0} max={100} step={1} v={insuredPct} onChange={setInsuredPct} marker={{ at: 100, label: "100% = fully insured" }} />
-                <Slider id="calc-claim" label="Damage claim" value={`${fmt(claim)} · ${claimPct}% of cost`} min={0} max={100} step={1} v={claimPct} onChange={setClaimPct} />
+                <Slider id="calc-replacement" label="True Replacement Cost" value={fmt(replacement)} min={0} max={30_000_000} step={500_000} v={replacement} onChange={(n) => setReplacement(Math.max(500_000, n))} />
+                <Slider id="calc-insured" label="Your Sum Insured" value={`${fmt(insured)} · ${insuredPct}%`} min={0} max={100} step={1} v={insuredPct} onChange={setInsuredPct} marker={{ at: 100, label: "100% = fully insured" }} />
+                <Slider id="calc-claim" label="Damage Claim" value={`${fmt(claim)} · ${claimPct}% of cost`} min={0} max={100} step={1} v={claimPct} onChange={setClaimPct} />
               </div>
               <div className="mt-9 flex h-3 gap-1 overflow-hidden rounded-full">
                 <motion.div animate={{ width: `${claim ? (paid / claim) * 100 : 0}%` }} transition={{ type: "spring", stiffness: 120, damping: 22 }} className="rounded-full bg-brand-soft" />
@@ -449,14 +449,14 @@ export function Calculator() {
                 <div className="rounded-2xl bg-white/[0.06] p-4 ring-1 ring-white/10">
                   <dt className="flex items-center gap-2 text-[13px] text-white/60">
                     <span className="size-2 rounded-full bg-brand-soft" />
-                    Insurer pays
+                    Insurer Pays
                   </dt>
                   <dd className="h-display mt-2 text-[clamp(1.8rem,3.4vw,2.6rem)] tabular-nums">{fmt(paid)}</dd>
                 </div>
                 <div className="rounded-2xl bg-white/[0.06] p-4 ring-1 ring-white/10">
                   <dt className="flex items-center gap-2 text-[13px] text-white/60">
                     <span className="size-2 rounded-full bg-oxblood-soft" />
-                    Owners cover
+                    Owners Cover
                   </dt>
                   <dd className={`h-display mt-2 text-[clamp(1.8rem,3.4vw,2.6rem)] tabular-nums ${shortfall ? "text-oxblood-soft" : ""}`}>{fmt(shortfall)}</dd>
                 </div>
