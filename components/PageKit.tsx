@@ -322,7 +322,7 @@ export function ServiceCards({ exclude }: { exclude?: string }) {
 }
 
 /* ───────── Closing call to action (blue panel) ───────── */
-export function QuoteBand({ title = "Ready when you are.", text, no = "→" }: { title?: string; text?: React.ReactNode; no?: string }) {
+export function QuoteBand({ title = "Ready When You Are.", text, no = "→" }: { title?: string; text?: React.ReactNode; no?: string }) {
   const ref = useRef<HTMLElement>(null);
   const still = useStill();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });

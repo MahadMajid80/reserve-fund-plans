@@ -13,7 +13,7 @@ export function NotFoundView() {
           <span aria-hidden="true" className="size-1.5 rounded-full bg-oxblood" />
           Error 404
         </Chip>
-        <LineReveal as="h1" immediate className="h-display mt-6 text-[clamp(2.8rem,7vw,6rem)]" lines={["Page not found."]} />
+        <LineReveal as="h1" immediate className="h-display mt-6 text-[clamp(2.8rem,7vw,6rem)]" lines={["Page Not Found."]} />
         <p className="mt-6 max-w-md text-lg text-graphite">This page isn’t on the plan. It may have moved. Try our services, or get in touch.</p>
         <div className="mt-10 flex flex-wrap gap-3">
           <Button href={paths.services}>Our services</Button>

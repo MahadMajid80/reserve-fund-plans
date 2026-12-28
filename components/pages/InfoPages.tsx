@@ -39,7 +39,7 @@ export function AboutPage() {
           ["About us", paths.about],
         ]}
         issue="About us · Since 1984"
-        lines={["About Reserve Fund Plans:", <span key="p" className="text-brand">Registered Valuers since 1984</span>]}
+        lines={["About Reserve Fund Plans:", <span key="p" className="text-brand">Registered Valuers Since 1984</span>]}
         intro={`Since 1984, we have ${facts.years} experience in valuing a very wide variety of properties, from carrying out due diligence on the largest property transactions in Australia through to the smallest of suburban cottages.`}
         aside={
           <div role="group" aria-label="Valuing property since 1984" className="glass flex items-center gap-4 rounded-2xl p-4 ring-1 ring-white/60">
@@ -75,7 +75,7 @@ export function AboutPage() {
           <SectionHead
             no="01"
             title="The story so far"
-            lines={["Our history"]}
+            lines={["Our History"]}
             text={`We are experts in the presentation of expert evidence in both Federal and State Court systems. We have particular expertise in strata property, having inspected ${facts.schemesInspected} strata schemes in New South Wales.`}
           />
           <ol className="mt-11 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -100,7 +100,7 @@ export function AboutPage() {
       <section className="px-3 sm:px-5">
         <div className="mx-auto max-w-[90rem] rounded-panel bg-mist py-16 sm:rounded-panel sm:py-22">
           <div className="wrap">
-            <SectionHead no="02" title="Four diamonds" lines={["Our values"]} text="Each diamond in our logo stands for something we hold ourselves to." />
+            <SectionHead no="02" title="Four diamonds" lines={["Our Values"]} text="Each diamond in our logo stands for something we hold ourselves to." />
             <div className="mt-11 grid gap-4 md:grid-cols-2">
               {values.map((v, i) => (
                 <FadeUp key={v.title} delay={(i % 2) * 0.1} className="h-full">
@@ -132,11 +132,11 @@ export function AboutPage() {
           {[
             {
               dark: true,
-              label: "Our vision",
+              label: "Our Vision",
               t: "Our clients have the most accurate and practical property reports available, in an Easy to Read Report format.",
               s: "Our advice is properly researched in detail, and is simply the best available in the market.",
             },
-            { dark: false, label: "Our mission", t: "Our mission starts with our clients, by simply making their work easier and enjoyable.", s: "We work together with our clients to achieve a positive and rewarding outcome." },
+            { dark: false, label: "Our Mission", t: "Our mission starts with our clients, by simply making their work easier and enjoyable.", s: "We work together with our clients to achieve a positive and rewarding outcome." },
           ].map((b, i) => (
             <FadeUp key={b.label} delay={i * 0.1} className="h-full">
               <div className={`relative h-full overflow-hidden rounded-panel p-8 sm:p-12 ${b.dark ? "grain bg-navy text-white" : "bg-white ring-1 ring-line"}`}>
@@ -154,7 +154,7 @@ export function AboutPage() {
       <section className="px-3 sm:px-5">
         <div className="grain mx-auto max-w-[90rem] overflow-hidden rounded-panel bg-navy py-16 text-white sm:rounded-panel sm:py-22">
           <div className="wrap">
-            <SectionHead dark no="03" title="Credentials" lines={["Qualified, insured", "and independent."]} text="We are not affiliated with any maintenance companies, and our recommendations don’t rely on referrals. Think of us as independent auditors with practical recommendations." />
+            <SectionHead dark no="03" title="Credentials" lines={["Qualified, Insured", "and Independent."]} text="We are not affiliated with any maintenance companies, and our recommendations don’t rely on referrals. Think of us as independent auditors with practical recommendations." />
             <ul className="mt-11 grid gap-3 md:grid-cols-2">
               {credentials.map((c, i) => (
                 <FadeUp as="li" key={c} delay={(i % 4) * 0.05} className="flex list-none items-center gap-4 rounded-2xl bg-white/[0.05] p-5 ring-1 ring-white/10">
@@ -173,14 +173,14 @@ export function AboutPage() {
 
       <section className="py-18 sm:py-24">
         <div className="wrap">
-          <SectionHead no="04" title="What we do" lines={["Four reports,", "one easy format."]} />
+          <SectionHead no="04" title="What we do" lines={["Four Reports,", "One Easy Format."]} />
           <div className="mt-11">
             <ServiceCards />
           </div>
         </div>
       </section>
 
-      <QuoteBand title="Let’s make your job easier." />
+      <QuoteBand title="Let’s Make Your Job Easier." />
     </main>
   );
 }
@@ -397,7 +397,7 @@ export function FaqHubPage() {
         </div>
       </section>
 
-      <QuoteBand title="Still have a question?" text={
+      <QuoteBand title="Still Have a Question?" text={
           <>
             Call us on{" "}
             <a href={contact.phoneHref} className="font-semibold text-white underline underline-offset-4">
@@ -460,7 +460,7 @@ export function FaqTopicPage({ service: s }: { service: Service }) {
           </aside>
         </div>
       </section>
-      <QuoteBand title={`Order your ${s.noun}.`} text={
+      <QuoteBand title={`Order Your ${s.noun}.`} text={
           <>
             Call us on{" "}
             <a href={contact.phoneHref} className="font-semibold text-white underline underline-offset-4">
@@ -534,7 +534,7 @@ export function TestimonialsPage() {
 
       <section className="py-18 sm:py-24">
         <div className="wrap">
-          <SectionHead no="02" title="All reviews" lines={["What people", "keep telling us."]} />
+          <SectionHead no="02" title="All reviews" lines={["What People", "Keep Telling Us."]} />
           <LayoutGroup>
             <div className="mt-12 flex flex-wrap gap-2" role="group" aria-label="Filter testimonials by topic">
               {(["All", ...tags] as const).map((t) => {
@@ -603,7 +603,7 @@ export function TestimonialsPage() {
         </div>
       </section>
 
-      <QuoteBand title="Join them." />
+      <QuoteBand title="Join Them." />
     </main>
   );
 }
@@ -645,7 +645,7 @@ const legal: LegalSection[] = [
   },
   {
     id: "what-we-collect",
-    title: "What we collect and why",
+    title: "What We Collect and Why",
     draft: true,
     body: [
       "When you request a quote or contact us, we collect the details you choose to give us: your name, phone number and email address; the property address, number of lots and strata plan number; the strata manager’s name and company; any special instructions; and whether you would like a call or an email back.",
@@ -657,7 +657,7 @@ const legal: LegalSection[] = [
   },
   {
     id: "storage",
-    title: "How we store and protect your information",
+    title: "How We Store and Protect Your Information",
     draft: true,
     body: [
       // TODO [ASK]: describe where enquiries and client records are kept (e.g. email system, practice software) and for how long.
@@ -666,7 +666,7 @@ const legal: LegalSection[] = [
   },
   {
     id: "access",
-    title: "Accessing and correcting your information",
+    title: "Accessing and Correcting Your Information",
     draft: true,
     body: [
       <>
@@ -682,7 +682,7 @@ const legal: LegalSection[] = [
   },
   {
     id: "complaints",
-    title: "Making a complaint",
+    title: "Making a Complaint",
     draft: true,
     body: [
       <>
@@ -707,7 +707,7 @@ const legal: LegalSection[] = [
   },
   {
     id: "photo-credits",
-    title: "Photo credits",
+    title: "Photo Credits",
     body: [
       "Building photographs are used under the Unsplash License, courtesy of these photographers:",
       <ul key="credits" className="mt-2 grid gap-1">

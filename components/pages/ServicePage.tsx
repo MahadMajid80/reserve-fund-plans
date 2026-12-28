@@ -75,13 +75,13 @@ export function ServicePage({ service: s }: { service: Service }) {
         <div className="wrap grid gap-4 lg:grid-cols-2">
           <FadeUp className="h-full">
             <div className="h-full rounded-card bg-white p-8 ring-1 ring-line sm:p-10">
-              <h2 className="h-title text-[clamp(1.5rem,2.6vw,2rem)]">Further services</h2>
+              <h2 className="h-title text-[clamp(1.5rem,2.6vw,2rem)]">Further Services</h2>
               <p className="mt-4 text-[1.05rem] leading-relaxed text-graphite">{s.further}</p>
             </div>
           </FadeUp>
           <FadeUp delay={0.08} className="h-full">
             <div className="grain h-full rounded-card bg-navy p-8 text-white sm:p-10">
-              <h2 className="h-title text-[clamp(1.5rem,2.6vw,2rem)]">Turnaround time and fees</h2>
+              <h2 className="h-title text-[clamp(1.5rem,2.6vw,2rem)]">Turnaround Time and Fees</h2>
               <p className="mt-4 text-[1.05rem] leading-relaxed text-white/75">{turnaround}</p>
             </div>
           </FadeUp>
@@ -106,14 +106,14 @@ export function ServicePage({ service: s }: { service: Service }) {
       <section className="pb-18 sm:pb-24">
         <div className="wrap">
           <Chapter no="06" title="More reports" />
-          <h2 className="h-display mt-6 text-[clamp(2rem,3.6vw,3rem)]">Other reports we prepare</h2>
+          <h2 className="h-display mt-6 text-[clamp(2rem,3.6vw,3rem)]">Other Reports We Prepare</h2>
           <div className="mt-10">
             <ServiceCards exclude={s.slug} />
           </div>
         </div>
       </section>
 
-      <QuoteBand title={`Order your ${s.noun}.`} />
+      <QuoteBand title={`Order Your ${s.noun}.`} />
     </main>
   );
 }
@@ -135,7 +135,7 @@ function Detail({ s }: { s: Service }) {
     <section className="px-3 sm:px-5">
       <div className="mx-auto max-w-[90rem] rounded-panel bg-white py-16 ring-1 ring-line sm:rounded-panel sm:py-22">
         <div className="wrap">
-          <SectionHead no="02" title="In detail" lines={["Everything in the report,", "explained."]} />
+          <SectionHead no="02" title="In detail" lines={["Everything in the Report,", "Explained."]} />
           <div className="mt-11 grid gap-12 lg:grid-cols-[.6fr_1.4fr] lg:gap-20">
             <aside className="hidden lg:block">
               <div className="sticky top-28 rounded-card bg-canvas p-3">
@@ -350,7 +350,7 @@ function Consider({ sp, k }: { sp: Extract<Special, { kind: "consider" }>; k: Di
   const t = tones[k];
   return (
     <>
-      <SectionHead no="03" title="Why a good plan pays for itself" lines={["Points of", "consideration."]} />
+      <SectionHead no="03" title="Why a good plan pays for itself" lines={["Points of", "Consideration."]} />
       <ul className="mt-11 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         {sp.points.map((p, n) => (
           <motion.li
@@ -384,7 +384,7 @@ function Consider({ sp, k }: { sp: Extract<Special, { kind: "consider" }>; k: Di
         </FadeUp>
       </div>
       <FadeUp className="mt-11">
-        <h3 className="eyebrow text-mute">Final points to consider</h3>
+        <h3 className="eyebrow text-mute">Final Points to Consider</h3>
         <ul className="mt-5 grid gap-3 md:grid-cols-2">
           {sp.final.map((f) => (
             <li key={f} className="flex gap-3 rounded-xl bg-white/70 p-4 leading-relaxed text-graphite ring-1 ring-line">

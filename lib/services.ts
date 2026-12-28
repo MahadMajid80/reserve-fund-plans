@@ -81,7 +81,7 @@ export const services: Service[] = [
     tagline: "Know your true replacement cost, before you ever need it.",
     excerpt: "We provide Certificates of Value for the replacement cost and reinstatement of strata and community scheme buildings.",
     why: {
-      q: "Why do I need an Insurance Valuation?",
+      q: "Why Do I Need an Insurance Valuation?",
       a: [
         "In Western Australia a strata company must insure its buildings and other insurable assets for replacement value (Strata Titles Act 1985, s97). A current valuation is the most reliable way to know what that figure is.",
         `We consider it prudent for all strata schemes to obtain a valuation by a valuer ${rv.minimum}, and recommend a valuation ${rv.recommended} (and in some cases every year for larger commercial and industrial properties) so the insured value reflects true building replacement costs.`,
@@ -95,7 +95,7 @@ export const services: Service[] = [
     ],
     sections: [
       {
-        title: "Certificates of Value for strata and community schemes",
+        title: "Certificates of Value for Strata and Community Schemes",
         body: [
           "We provide Certificates of Value for the replacement cost and reinstatement of the buildings and other improvements of the Strata or Community Plan, so the strata company can meet its obligation to insure for replacement value under the Strata Titles Act 1985 (WA).",
         ],
@@ -108,11 +108,11 @@ export const services: Service[] = [
         ],
       },
       {
-        title: "Professional indemnity insurance",
+        title: "Professional Indemnity Insurance",
         body: [`We are members of a Cover of Excellence scheme under the Professional Standards Councils and we carry ${facts.indemnity} Professional Indemnity Insurance.`],
       },
       {
-        title: "Re-valuation frequency",
+        title: "Re-Valuation Frequency",
         body: [
           `Good strata and property managers obtain a Building Insurance Valuation at least every three years, and in some cases each year. This protects against potential loss from under-insurance. We consider that the best solution is to have ${rv.best} by a Valuer to ensure that your sum insured keeps up to date with the market changes in building costs.`,
           "If you are under-insured the insurance company may use the “co-insurance” or averaging clause of the Policy and may only pay a portion of the true replacement cost of the improvements. The shortfall may have to be paid by the owner, or the Strata Manager if found to be negligent by not getting an updated and current Building Insurance Valuation.",
@@ -142,13 +142,13 @@ export const services: Service[] = [
     },
     special: {
       kind: "frequency",
-      title: "How often should you revalue?",
+      title: "How Often Should You Revalue?",
       intro: "It depends on the type of property. Pick yours to see our recommended minimum frequency.",
       rows: frequencyRows,
     },
     further:
       "In addition to carrying out Building Insurance Valuations, we also assess and prepare Asbestos Registers and Asbestos Management Plans, Reserve Fund Plans (Maintenance Plans), and Work Health and Safety Reports including ‘Common Law Duty of Care’ Reports.",
-    noun: "valuation",
+    noun: "Valuation",
     faq: {
       h1: "Building Insurance Valuation FAQs",
       title: "Building Insurance Valuation FAQs | Reserve Fund Plans",
@@ -214,7 +214,7 @@ export const services: Service[] = [
     tagline: "Practical safety reports that focus on genuine hazards.",
     excerpt: "Safety Reports identify hazards and the consequential risk of harm to people and potential damage to property.",
     why: {
-      q: "Do I need a Safety Report?",
+      q: "Do I Need a Safety Report?",
       a: [
         "As a strata company it is essential that you be aware of the likely hazards and associated risks you are obliged to control under your Common Law Duty of Care (reflected in the Civil Liability Act 2002 (WA)) and, where it applies to you, the Work Health and Safety Act 2020 (WA).",
       ],
@@ -227,26 +227,26 @@ export const services: Service[] = [
     ],
     sections: [
       {
-        title: "What a WHS Report covers",
+        title: "What a WHS Report Covers",
         body: [
           "Safety Reports are sometimes called WHS Reports, OHS Reports, Duty of Care Reports, Hazard Reports and the like. In essence, each is similar: the purpose of a Safety Report is to identify hazards and the risk of harm to people or potential damage to property, from both a Common Law Duty of Care and a WHS legislative requirement.",
         ],
       },
       {
-        title: "Safety obligations",
+        title: "Safety Obligations",
         body: [
           "A property has to be without risks to the health and safety of any person. Our Work Health and Safety Inspections take a practical and sensible approach to dealing with, and recommending the best treatment of, any hazards and any likely risks associated with those hazards.",
         ],
       },
       {
-        title: "Legislative obligations",
+        title: "Legislative Obligations",
         body: [
           "Our Safety Report addresses your general obligations under the Civil Liability Act 2002 (WA), the Work Health and Safety Act 2020 (WA) and the Work Health and Safety (General) Regulations 2022 where they apply, and your Common Law Duty of Care.",
           "Western Australia’s Work Health and Safety Act 2020 and its regulations commenced on 31 March 2022, replacing the earlier occupational safety and health laws for most workplaces.",
         ],
       },
       {
-        title: "Proper risk assessment",
+        title: "Proper Risk Assessment",
         body: [
           "We carry out a separate and proper Risk Assessment of each identified hazard so that you can more easily prioritise your resources.",
           "Our Safety Report is NOT a current standards compliance report where every structure and item has to be brought up to the current National Construction Code (formerly the Building Code of Australia). Our Safety Reports focus on genuine hazards and risks to people and property, and our recommendations are practical and common sense.",
@@ -267,7 +267,7 @@ export const services: Service[] = [
     },
     special: {
       kind: "hazards",
-      title: "Types of hazards",
+      title: "Types of Hazards",
       intro: "Some of the typical hazards can be identified in a number of broad categories. Every one we find gets its own risk assessment.",
       hazards: ["Trip", "Fall", "Electrical", "Protrusion", "Slip", "Crush"],
       note: "…amongst many others.",
@@ -345,7 +345,7 @@ export const services: Service[] = [
     tagline: "Set aside the right amount each year. No more, no less.",
     excerpt: "A strata company with 10 or more lots, or a replacement value of $5 million or more, must keep a reserve fund and a 10 year plan.",
     why: {
-      q: "Why do I need a Reserve Fund Plan?",
+      q: "Why Do I Need a Reserve Fund Plan?",
       a: [
         "Under the Strata Titles Act 1985 (WA), a strata company with 10 or more lots, or with a replacement value of $5 million or more, must keep a reserve fund and prepare a 10 year plan. The plan must be reviewed at least every five years, and taken into account when the annual budget is set.",
         "This enables the strata company to plan for the cost of maintaining its common property by raising appropriate reserve funds to cover necessary expenditure, rather than relying on special levies.",
@@ -359,28 +359,28 @@ export const services: Service[] = [
     ],
     sections: [
       {
-        title: "What our Reserve Fund Plans cover",
+        title: "What Our Reserve Fund Plans Cover",
         body: [
           "We specialise in, and are passionate about, providing 10 Year Reserve Fund Plans (sometimes referred to as Maintenance Plans) which are compliant with the Strata Titles Act 1985 (WA).",
           "The plan lists the common property expected to need maintenance, repair, renewal or replacement beyond routine upkeep, such as windows, fencing, concrete paths, lighting and the painting of buildings, amongst many other things. Our plans are practical and are set out in Easy To Read Reports.",
         ],
       },
       {
-        title: "Strata company obligations",
+        title: "Strata Company Obligations",
         body: [
           "The purpose of a Reserve Fund Plan is to determine the amount to be set aside each year to meet expenses of a capital nature, allowing for the escalation of construction costs over the 10 years.",
           "The benefit of obtaining a Reserve Fund Plan is to provide a pool of funds to be easily applied to maintain the appearance and the quality of the improvements contained within the strata scheme, thereby assisting the strata company to meet its legal obligations.",
         ],
       },
       {
-        title: "Strict duty to repair and maintain common property",
+        title: "Strict Duty to Repair and Maintain Common Property",
         body: [
           "A strata company must keep its common property in good and serviceable repair. The reserve fund provides the mechanism to have sufficient funds available to meet that obligation when major items wear out.",
           "In addition, there is the Common Law Duty of Care to all visitors and owners to ensure that the property is safe for any person, reflected in the Civil Liability Act 2002 (WA).",
         ],
       },
       {
-        title: "Reviews: the best approach",
+        title: "Reviews: The Best Approach",
         list: [
           "Review the plan within 5 years from the date of the last plan, as the Act requires.",
           "Obtain a new report with a new site inspection.",
@@ -389,7 +389,7 @@ export const services: Service[] = [
         ],
       },
       {
-        title: "Risk management",
+        title: "Risk Management",
         body: [
           "Appropriate funding may prevent the owners from breaching their strict statutory obligation to repair and maintain common property, and prevent the owners from incurring unnecessary costs, as occurred in Seiwa Australia Pty Limited v Owners SP35042 [2006] NSWSC 1157 and Nicita v Owners SP64837 [2010] NSWSC 68.",
         ],
@@ -422,7 +422,7 @@ export const services: Service[] = [
       ],
       goal: "Goal of a Reserve Fund Plan",
       is: "To simply determine the amount to be set aside each year.",
-      isNotTitle: "What a Reserve Fund Plan is NOT",
+      isNotTitle: "What a Reserve Fund Plan Is NOT",
       isNot: [
         "A detailed quote for every single item, for replacement, renewal or repair",
         "A highly accurate assessment of the cost and time frame",
@@ -501,7 +501,7 @@ export const services: Service[] = [
     tagline: "A Register and a Management Plan, together, in one report.",
     excerpt: "Our Asbestos Report includes both an ‘Asbestos Register’ and an ‘Asbestos Management Plan’.",
     why: {
-      q: "Why do I need an Asbestos Report?",
+      q: "Why Do I Need an Asbestos Report?",
       a: [
         "Our Asbestos Report includes BOTH an Asbestos Register and an Asbestos Management Plan.",
         "In Western Australia, a workplace in a building constructed before 31 December 2003 must have an Asbestos Register unless no asbestos has been identified there. This can apply to commercial, retail, industrial and mixed-use strata schemes where the common property is a workplace.",
@@ -515,7 +515,7 @@ export const services: Service[] = [
     ],
     sections: [
       {
-        title: "What an Asbestos Report covers",
+        title: "What an Asbestos Report Covers",
         body: [
           "There are requirements under Work Health and Safety legislation to prepare and display an Asbestos Register at a workplace. Where asbestos has been identified or is assumed to be present, an Asbestos Management Plan must also be implemented and reviewed at least every five years, or sooner if conditions change. Our Asbestos Report gives you both.",
         ],
@@ -549,7 +549,7 @@ export const services: Service[] = [
         ],
       },
       {
-        title: "Assumed asbestos",
+        title: "Assumed Asbestos",
         body: [
           "Under WHS regulations, a competent person who reasonably believes that a material contains asbestos may assume that it is ACM. If asbestos or ACM is assumed to be present at a workplace, it is taken to be identified at the workplace.",
         ],
@@ -562,7 +562,7 @@ export const services: Service[] = [
         ],
       },
       {
-        title: "It is prudent to obtain an Asbestos Report",
+        title: "It Is Prudent to Obtain an Asbestos Report",
         body: [
           "Although there are exemptions under Work Health and Safety legislation for some residential strata schemes, none of these exemptions protect the owner from legal action for a breach of their Common Law Duty of Care, also known as occupiers’ liability. Asbestos is a known dangerous material and, as such, each owner has a Duty of Care to ensure that no harm comes to anyone as a result of the asbestos on that property.",
           "For the small fee of obtaining an Asbestos Report, a strata company or property owner can obtain a significant degree of protection: not only knowing what items may contain asbestos, but also being able to demonstrate that they have taken reasonable steps in identifying hazards on their property.",
@@ -583,7 +583,7 @@ export const services: Service[] = [
     },
     special: {
       kind: "penalties",
-      title: "Penalties under WA work health and safety law",
+      title: "Penalties Under WA Work Health and Safety Law",
       intro:
         "There are significant penalties for failing to comply with health and safety duties under the Work Health and Safety Act 2020 (WA), particularly where someone is harmed. Maximum penalties as at 1 August 2026 (Safe Work Australia).",
       rows: [

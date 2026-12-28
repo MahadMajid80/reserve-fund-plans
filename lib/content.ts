@@ -139,7 +139,7 @@ export const alsoAvailable = ["Office in Applecross, Perth", "Reports prepared a
 
 // new copy: three-step summary of how ordering works
 export const steps = [
-  { title: "Request a quote", body: `Tell us about the property and the reports you need, online or on ${org.phone}.` },
-  { title: "We inspect", body: "A qualified specialist inspects the property and assesses the materials and the building." },
-  { title: "Easy-to-read report", body: "You receive an accurate, practical report, ready for your council of owners or meeting." },
+  { title: "Request a Quote", body: `Tell us about the property and the reports you need, online or on ${org.phone}.` },
+  { title: "We Inspect", body: "A qualified specialist inspects the property and assesses the materials and the building." },
+  { title: "Easy-to-Read Report", body: "You receive an accurate, practical report, ready for your council of owners or meeting." },
 ];

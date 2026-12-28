@@ -65,7 +65,7 @@ export function Hero() {
           <p className="h-title mt-6 text-[clamp(1.2rem,2vw,1.55rem)] text-ink">
             Accurate. Practical.{" "}
             <span className="relative inline-block text-brand">
-              Easy to read.
+              Easy to Read.
               <svg viewBox="0 0 300 14" className="absolute -bottom-[0.2em] left-0 w-full" preserveAspectRatio="none" aria-hidden="true">
                 <motion.path
                   d="M2 9 C 70 3, 150 3, 298 8"
@@ -265,7 +265,7 @@ export function Reports() {
         <Head
           no="01"
           title="The reports"
-          lines={["Four reports.", <span key="o" className="text-mute">One standard of care.</span>]}
+          lines={["Four Reports.", <span key="o" className="text-mute">One Standard of Care.</span>]}
           text="Each report is properly researched and presented in our Easy to Read Report format, so strata managers and councils of owners can act with confidence."
         />
         {/* Reserve Fund Plans layout: one row of cards with the old site's diamond service icons (BIV uses a 2×2 grid of spotlight cards) */}
@@ -421,7 +421,7 @@ export function Calculator() {
         <div className="wrap grid gap-14 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-20">
           <div>
             <Chapter no="04" title="The averaging clause" />
-            <LineReveal className="h-display mt-6 text-[clamp(2.2rem,4.6vw,4rem)]" lines={["What under-insurance", <span key="r" className="text-brand">really costs you.</span>]} />
+            <LineReveal className="h-display mt-6 text-[clamp(2.2rem,4.6vw,4rem)]" lines={["What Under-Insurance", <span key="r" className="text-brand">Really Costs You.</span>]} />
             <FadeUp>
               <p className="mt-7 max-w-md text-lg leading-relaxed text-graphite">
                 If you’re under-insured, the insurer may apply the co-insurance or “averaging” clause and pay only a portion of the claim. Move the sliders to
@@ -522,7 +522,7 @@ export function Coverage({ no = "05" }: { no?: string }) {
   return (
     <section id="coverage" className="py-18 sm:py-24">
       <div className="wrap">
-        <Head no={no} title="Coverage" lines={["Where we", <span key="r" className="text-brand">prepare reports.</span>]} text="Based in Applecross, Perth. Choose Western Australia or South Australia to see the reports we prepare there." />
+        <Head no={no} title="Coverage" lines={["Where We", <span key="r" className="text-brand">Prepare Reports.</span>]} text="Based in Applecross, Perth. Choose Western Australia or South Australia to see the reports we prepare there." />
         <div className="mt-11 grid items-stretch gap-4 lg:grid-cols-[1.15fr_1fr]">
           <FadeUp className="h-full">
             <div className="flex h-full flex-col rounded-card bg-white p-7 ring-1 ring-line sm:p-9">
@@ -615,7 +615,7 @@ export function Article() {
         <div className="grid gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <Chapter no="06" title="Our history" />
-            <LineReveal className="h-display mt-6 text-[clamp(2.2rem,4.2vw,3.6rem)]" lines={["A word", <span key="w" className="text-brand">about us.</span>]} />
+            <LineReveal className="h-display mt-6 text-[clamp(2.2rem,4.2vw,3.6rem)]" lines={["A Word", <span key="w" className="text-brand">About Us.</span>]} />
             <FadeUp className="prose-biv mt-8 max-w-lg text-lg leading-relaxed text-graphite">
               <p>
                 Since 1984, we have {facts.years} experience in valuing a very wide variety of properties, from carrying out due diligence on the largest
@@ -687,7 +687,7 @@ export function Quotes() {
         <div className="flex flex-wrap items-end justify-between gap-8">
           <div>
             <Chapter no="07" title="In their words" />
-            <LineReveal className="h-display mt-6 text-[clamp(2.2rem,4.6vw,4rem)]" lines={["Trusted by strata", "managers and agents."]} />
+            <LineReveal className="h-display mt-6 text-[clamp(2.2rem,4.6vw,4rem)]" lines={["Trusted by Strata", "Managers and Agents."]} />
           </div>
           <LineLink href={paths.testimonials}>Read all {testimonialCount} testimonials</LineLink>
         </div>
@@ -738,7 +738,7 @@ export function Closing() {
         </motion.div>
         <div className="wrap relative">
           <Chapter no="08" title="Request a quote" dark />
-          <LineReveal className="h-display mt-6 max-w-4xl text-[clamp(2.4rem,5.6vw,4.8rem)]" lines={["Make your next report", <span key="e" className="text-brand-soft">the easy part.</span>]} />
+          <LineReveal className="h-display mt-6 max-w-4xl text-[clamp(2.4rem,5.6vw,4.8rem)]" lines={["Make Your Next Report", <span key="e" className="text-brand-soft">the Easy Part.</span>]} />
           {/* Reserve Fund Plans layout: a numbered timeline on one rule (BIV uses three glass cards) */}
           <ol className="relative mt-12 grid gap-8 md:grid-cols-3 md:gap-10">
             <span aria-hidden="true" className="absolute top-5 right-0 left-0 hidden h-px bg-white/25 md:block" />

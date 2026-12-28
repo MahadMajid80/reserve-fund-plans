@@ -43,7 +43,7 @@ export function ContactPage() {
       <section className="pb-18 sm:pb-24">
         <div className="wrap grid gap-4 lg:grid-cols-[1.55fr_1fr]">
           <div className="rounded-panel bg-white p-6 ring-1 ring-line sm:p-10 lg:p-12">
-            <h2 className="eyebrow text-brand">Send us a message</h2>
+            <h2 className="eyebrow text-brand">Send Us a Message</h2>
             <div className="mt-6">
               <QuoteForm source="contact-us" />
             </div>
@@ -71,7 +71,7 @@ export function QuotePage() {
       <section className="pb-18 sm:pb-24">
         <div className="wrap grid gap-4 lg:grid-cols-[1.55fr_1fr]">
           <div className="rounded-panel bg-white p-6 ring-1 ring-line sm:p-10 lg:p-12">
-            <h2 className="eyebrow text-brand">Job description</h2>
+            <h2 className="eyebrow text-brand">Job Description</h2>
             <div className="mt-6">
               <QuoteForm source="quote-request" />
             </div>
@@ -88,7 +88,7 @@ function ContactPanel() {
     <aside aria-label="Contact details">
       <div className="grain overflow-hidden rounded-panel bg-navy p-7 text-white sm:p-10 lg:sticky lg:top-28">
         <Mark className="size-10" />
-        <h2 className="mt-10 text-[14px] text-white/75">Call us</h2>
+        <h2 className="mt-10 text-[14px] text-white/75">Call Us</h2>
         <a href={contact.phoneHref} className="h-display mt-2 block py-1 text-[clamp(2rem,3.4vw,2.8rem)] tabular-nums transition-colors hover:text-brand-soft">
           {contact.phone}
         </a>
@@ -291,7 +291,7 @@ export function QuoteForm({ source }: { source: string }) {
               <fieldset aria-describedby={errors.reports ? "q-reports-err" : "q-reports-help"}>
                 <legend>
                   <h3 ref={legendRef} tabIndex={-1} className={legendCls}>
-                    Which reports?
+                    Which Reports?
                   </h3>
                 </legend>
                 <p id="q-reports-help" className="mt-3 text-lg text-graphite">
@@ -328,7 +328,7 @@ export function QuoteForm({ source }: { source: string }) {
               <fieldset>
                 <legend>
                   <h3 ref={legendRef} tabIndex={-1} className={legendCls}>
-                    The property
+                    The Property
                   </h3>
                 </legend>
                 <p className="mt-3 text-lg text-graphite">Only the address is required. Anything else helps us quote accurately.</p>
@@ -352,7 +352,7 @@ export function QuoteForm({ source }: { source: string }) {
               <fieldset>
                 <legend>
                   <h3 ref={legendRef} tabIndex={-1} className={legendCls}>
-                    Your contact details
+                    Your Contact Details
                   </h3>
                 </legend>
                 <div className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2">
