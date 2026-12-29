@@ -436,9 +436,9 @@ export function Numbers() {
 const fmt = (n: number) => (n === 0 ? "$0" : n >= 1_000_000 ? `$${(n / 1_000_000).toFixed(n >= 10_000_000 ? 1 : 2)}M` : `$${Math.round(n / 1000).toLocaleString("en-AU")}k`);
 
 export function Calculator() {
-  const [replacement, setReplacement] = useState(8_000_000);
-  const [insuredPct, setInsuredPct] = useState(70);
-  const [claimPct, setClaimPct] = useState(30);
+  const [replacement, setReplacement] = useState(21_500_000);
+  const [insuredPct, setInsuredPct] = useState(49);
+  const [claimPct, setClaimPct] = useState(24);
   const insured = (replacement * insuredPct) / 100;
   const claim = (replacement * claimPct) / 100;
   const paid = Math.min(claim * Math.min(1, insured / replacement), insured);
