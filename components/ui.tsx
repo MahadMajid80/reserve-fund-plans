@@ -318,7 +318,9 @@ export function A({
 } & Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "onClick">) {
   if (href.startsWith("/")) {
     return (
-      <Link href={href} className={className} onClick={onClick} {...rest}>
+      // cPanel build: no background preloading of other pages (that host is HTTP/1.1, so preloads compete with the
+      // page's own files); the page is fetched when clicked. Vercel keeps Next.js's default prefetching.
+      <Link href={href} prefetch={process.env.NEXT_PUBLIC_NO_PREFETCH === "1" ? false : undefined} className={className} onClick={onClick} {...rest}>
         {children}
       </Link>
     );

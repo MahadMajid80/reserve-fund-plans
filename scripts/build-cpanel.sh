@@ -21,6 +21,7 @@ cp -al "$ROOT/node_modules" "$WORK/node_modules"   # hard links: fast, no extra 
 
 # 2. Static export
 export CPANEL_EXPORT=1
+export NEXT_PUBLIC_NO_PREFETCH=1   # no background preloading of other pages (see components/ui.tsx)
 export NEXT_PUBLIC_SITE_URL="${NEXT_PUBLIC_SITE_URL:-https://www.reservefundplans.com.au}"
 export NEXT_TELEMETRY_DISABLED=1
 # The reCAPTCHA v2 checkbox SITE key (public: Google shows it in every page). Same key as in Vercel.

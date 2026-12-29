@@ -96,8 +96,9 @@ const cpanelConfig = {
   trailingSlash: true,
   poweredByHeader: false,
   reactStrictMode: true,
-  // building photos use their own loader (lib/photos.ts); anything else is served as-is
-  images: { unoptimized: true },
+  // Building photos: the same Unsplash resizing as on Vercel (lib/imageLoader.ts), so each screen gets a
+  // right-sized, compressed copy. ("unoptimized" here would make every page download the full-size originals.)
+  images: { loader: "custom", loaderFile: "./lib/imageLoader.ts" },
 };
 
 export default process.env.CPANEL_EXPORT === "1" ? cpanelConfig : nextConfig;
